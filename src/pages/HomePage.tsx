@@ -1,4 +1,4 @@
-import HeroParticleIsland from "@/components/sections/hero/HeroParticleIsland";
+import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import CtaParticleRock from "@/components/sections/statement/CtaParticleRock";
 import GalleryFieldRail from "@/components/sections/gallery/GalleryFieldRail";
 import PricingReadoutPlans from "@/components/sections/pricing/PricingReadoutPlans";
@@ -6,6 +6,17 @@ import TeamTickCoverflow from "@/components/sections/team/TeamTickCoverflow";
 import TestimonialCaseSlider from "@/components/sections/testimonial/TestimonialCaseSlider";
 import ContactTickForm from "@/components/sections/contact/ContactTickForm";
 import LoaderSignalDot from "@/components/loaders/LoaderSignalDot";
+
+const PRODUCT_SCREENS = [
+  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png",
+  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299381-qmk87ogk.png",
+  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299383-ae28ta26.png",
+  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299385-ba1iuoe8.png",
+  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299386-tdlrvz73.png",
+  "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg",
+  "https://img.b2bpic.net/free-photo/fluffy-cotton-plant-with-buds_23-2151104691.jpg",
+  "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg",
+];
 
 export default function HomePage() {
   return (
@@ -16,32 +27,34 @@ export default function HomePage() {
         introDelay={1.4}
       />
 
-      <div id="hero" data-webild-section="HeroParticleIsland" data-webild-section-id="HeroParticleIsland-1" data-section="hero" data-scene>
-        <HeroParticleIsland
+      <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
+        <ScreenWellHero
+          screens={PRODUCT_SCREENS}
           title="ROOTED IN TRUST. GROWING THE FUTURE."
-          description="Since 1975, JBB has served agriculture with trusted seed brands and quality-focused selection."
+          description="Since 1975, JBB has served agriculture in Khargone with certified seed brands, high-yield selection, and trusted field advice."
+          readoutCaption="JBB SINCE 1975 • KHARGONE, MADHYA PRADESH"
           primaryButton={{
             text: "Explore Products",
+            href: "#pricing"
+          }}
+          secondaryButton={{
+            text: "Discover Our Legacy",
             href: "#cta"
           }}
-          readoutValue={1975}
-          readoutUnit="EST."
-          readoutCaption="Serving farmers in Khargone since 1975"
-          scrollHint="Scroll to explore"
-          introDelay={1.4}
+          length={2.5}
         />
       </div>
 
       <div id="cta" data-webild-section="CtaParticleRock" data-webild-section-id="CtaParticleRock-1" data-section="cta">
         <CtaParticleRock
-          title="Seeds for Every Season"
-          description="Browse our curated selection of high-yield varieties tailored for Madhya Pradesh's soil."
+          title="Certified Seeds for Every Season"
+          description="Browse our curated selection of high-yield Soybean, Cotton, Maize, and Watermelon seed varieties tailored for Madhya Pradesh's soil."
           primaryButton={{
-            text: "Explore Seeds",
+            text: "Explore Seed Catalogue",
             href: "#pricing"
           }}
           secondaryButton={{
-            text: "Contact Us",
+            text: "Contact Our Team",
             href: "#contact"
           }}
         />
@@ -49,50 +62,50 @@ export default function HomePage() {
 
       <div id="gallery" data-webild-section="GalleryFieldRail" data-webild-section-id="GalleryFieldRail-1" data-section="gallery" data-scene>
         <GalleryFieldRail
-          tag="Field Testing"
-          title="High Yield Results Across Madhya Pradesh"
+          tag="Product Showcase"
+          title="Our Premium Seed Varieties & Field Results"
           items={[
             {
-              title: "Golden Wheat Crop",
-              readout: "98% Purity",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg",
-              imageAlt: "Beautiful natural landscape"
+              title: "Agrawal Biotech Soybean Seeds",
+              readout: "30 kg Bag",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png",
+              imageAlt: "Agrawal Biotech Soybean Seeds 30kg bag"
             },
             {
-              title: "High Yield Cotton",
+              title: "Nuziveedu & Ankur Cotton Seeds",
+              readout: "Bt Cotton",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299381-qmk87ogk.png",
+              imageAlt: "Nuziveedu and Ankur Cotton Seeds packets"
+            },
+            {
+              title: "Mahyco & Star Hybrid Maize Seeds",
+              readout: "10 kg Pack",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299383-ae28ta26.png",
+              imageAlt: "Mahyco and Star Hybrid Maize Seeds"
+            },
+            {
+              title: "SHNA Watermelon Seeds",
+              readout: "High Yield",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299385-ba1iuoe8.png",
+              imageAlt: "SHNA Watermelon Seeds"
+            },
+            {
+              title: "Khargone Seed Testing Plot",
+              readout: "98% Sprout",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg",
+              imageAlt: "Beautiful natural farmland landscape"
+            },
+            {
+              title: "High Yield Cotton Field",
               readout: "Plot 04",
               imageSrc: "https://img.b2bpic.net/free-photo/fluffy-cotton-plant-with-buds_23-2151104691.jpg",
               imageAlt: "Fluffy cotton plant with buds"
             },
             {
-              title: "Selected Hybrid Maize",
-              readout: "95% Sprout",
-              imageSrc: "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg",
-              imageAlt: "Corn and grains in a clay plate on a dark wooden table. top view."
-            },
-            {
-              title: "Soybean Field Check",
-              readout: "45 Quintals",
-              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-man-farm-with-tablet_23-2148579696.jpg",
-              imageAlt: "High angle man at farm with tablet"
-            },
-            {
-              title: "Healthy Shoot Growth",
-              readout: "12 Days",
-              imageSrc: "https://img.b2bpic.net/free-photo/closeup-sprouted-grains-cress-salad-grow-wet-linen-mat_127675-2487.jpg",
-              imageAlt: "Closeup of sprouted grains cress salad grow on wet linen mat."
-            },
-            {
-              title: "Greenhouse Melon Crop",
-              readout: "pH 6.5 Soil",
-              imageSrc: "https://img.b2bpic.net/free-photo/high-view-leaves-greenhouse_23-2148585743.jpg",
-              imageAlt: "High view leaves in greenhouse"
-            },
-            {
-              title: "Khargone Harvest Season",
+              title: "Golden Wheat Crop Harvest",
               readout: "Plot 12",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-woman-enjoying-barley-fields_1150-8129.jpg",
-              imageAlt: "Beautiful woman enjoying in barley fields."
+              imageSrc: "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg",
+              imageAlt: "Golden grain harvest"
             }
           ]}
         />
@@ -100,18 +113,18 @@ export default function HomePage() {
 
       <div id="pricing" data-webild-section="PricingReadoutPlans" data-webild-section-id="PricingReadoutPlans-1" data-section="pricing">
         <PricingReadoutPlans
-          tag="Seed Pricing"
-          title="Certified Seed Varieties for Khargone Farmers"
+          tag="Seed Store"
+          title="Certified High-Yield Seed Catalogue"
           items={[
             {
-              name: "Mahyco Maize",
-              price: "₹ 700.00",
-              period: "per pack",
-              description: "Robust maize variety for high grain yields.",
+              name: "Agrawal Biotech Soybean",
+              price: "₹3,500.00",
+              period: "30 kg Bag",
+              description: "High yield, disease resistant soybean seed variety for maximum yield.",
               features: [
-                "Robust maize variety",
-                "High germination yield",
-                "Khargone soil suitable"
+                "High Yield & Superior Quality",
+                "Disease Resistant Variety",
+                "Suitable for MP Soil"
               ],
               button: {
                 text: "Order Seed Pack",
@@ -119,14 +132,74 @@ export default function HomePage() {
               }
             },
             {
-              name: "Syngenta Wheat",
-              price: "₹1,500.00",
-              period: "per pack",
-              description: "Premium 20kg wheat pack for healthy crop growth.",
+              name: "Eagle Soybean Seeds",
+              price: "₹3,500.00",
+              period: "30 kg Bag",
+              description: "Premium soybean seeds with better germination and strong growth.",
               features: [
-                "Premium 20kg wheat pack",
-                "High disease resistance",
-                "Trusted brand selection"
+                "Maximum Profit Yield",
+                "Certified Seed Quality",
+                "Grow Strong, Harvest More"
+              ],
+              button: {
+                text: "Order Seed Pack",
+                href: "#contact"
+              }
+            },
+            {
+              name: "Green Gold Soybean",
+              price: "₹3,500.00",
+              period: "30 kg Bag",
+              description: "High yield soybean seeds for prosperous farming in Khargone region.",
+              features: [
+                "Greater Profit Potential",
+                "Better Seed Quality",
+                "Proven Germination Rate"
+              ],
+              button: {
+                text: "Order Seed Pack",
+                href: "#contact"
+              }
+            },
+            {
+              name: "Mahyco Hybrid Maize",
+              price: "₹700.00",
+              period: "per pack",
+              description: "Robust hybrid maize variety engineered for high grain yields.",
+              features: [
+                "High Grain Density",
+                "Disease & Pest Resistant",
+                "Khargone Soil Suitable"
+              ],
+              button: {
+                text: "Order Seed Pack",
+                href: "#contact"
+              }
+            },
+            {
+              name: "Nuziveedu Cotton Seeds",
+              price: "₹850.00",
+              period: "per pack",
+              description: "Trusted Bt cotton seeds for high fiber quality and superior yield.",
+              features: [
+                "High Fiber Quality",
+                "Pest Resistant Hybrid",
+                "Farmers' Favorite Brand"
+              ],
+              button: {
+                text: "Order Seed Pack",
+                href: "#contact"
+              }
+            },
+            {
+              name: "SHNA Watermelon Seeds",
+              price: "₹1,400.00",
+              period: "per pack",
+              description: "High yield watermelon seeds producing sweet, crisp, high-value fruits.",
+              features: [
+                "High Fruit Weight & Sweetness",
+                "Drought & Disease Tolerant",
+                "Fast Market Readiness"
               ],
               button: {
                 text: "Order Seed Pack",
