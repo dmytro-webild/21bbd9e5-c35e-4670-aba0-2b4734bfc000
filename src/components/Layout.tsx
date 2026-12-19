@@ -10,25 +10,41 @@ export default function Layout() {
           brand="JAIN BEEJ BHANDAR"
           navItems={[
             {
+              name: "Home",
+              href: "/"
+            },
+            {
               name: "Categories",
-              href: "#cta"
+              href: "/#gallery"
             },
             {
               name: "Products",
-              href: "#pricing"
+              href: "/#pricing"
             },
             {
               name: "Our Farmers",
-              href: "#team"
+              href: "/#team"
             },
             {
-              name: "Reviews",
-              href: "#testimonial"
+              name: "Farmer Reviews",
+              href: "/#testimonial"
+            },
+            {
+              name: "Seed Store",
+              href: "/shop"
+            },
+            {
+              name: "Cart",
+              href: "/cart"
+            },
+            {
+              name: "Farmer Account",
+              href: "/account"
             }
           ]}
           primaryButton={{
             text: "Contact Us",
-            href: "#contact"
+            href: "/#contact"
           }}
         />
       </header>
@@ -46,16 +62,32 @@ export default function Layout() {
               title: "Store & Legacy",
               links: [
                 {
-                  text: "Home",
-                  href: "#hero"
-                },
-                {
                   text: "Our Legacy",
-                  href: "#team"
+                  href: "/#cta"
                 },
                 {
-                  text: "Farmer Reviews",
-                  href: "#testimonial"
+                  text: "Crop Showcase",
+                  href: "/#gallery"
+                },
+                {
+                  text: "Seasonal Offers",
+                  href: "/#pricing"
+                },
+                {
+                  text: "Seed Store Catalogue",
+                  href: "/shop"
+                },
+                {
+                  text: "My Shopping Cart",
+                  href: "/cart"
+                },
+                {
+                  text: "Checkout",
+                  href: "/checkout"
+                },
+                {
+                  text: "Farmer Account Dashboard",
+                  href: "/account"
                 }
               ]
             },
@@ -63,16 +95,24 @@ export default function Layout() {
               title: "Seed Catalogue",
               links: [
                 {
+                  text: "Agrawal Biotech Soybean",
+                  href: "/shop"
+                },
+                {
                   text: "Syngenta Wheat Seeds",
-                  href: "#pricing"
+                  href: "/shop"
                 },
                 {
                   text: "Mahyco Maize Seeds",
-                  href: "#pricing"
+                  href: "/shop"
                 },
                 {
-                  text: "Crop Showcase",
-                  href: "#gallery"
+                  text: "Bt Cotton Seeds",
+                  href: "/shop"
+                },
+                {
+                  text: "Hybrid Maize & Watermelon",
+                  href: "/shop"
                 }
               ]
             },
@@ -81,7 +121,7 @@ export default function Layout() {
               links: [
                 {
                   text: "Contact Us",
-                  href: "#contact"
+                  href: "/#contact"
                 },
                 {
                   text: "Call +917000703075",
@@ -97,8 +137,8 @@ export default function Layout() {
                   href: "mailto:tirthjain2313@gmail.com"
                 },
                 {
-                  text: "Seasonal Offers",
-                  href: "#cta"
+                  text: "Khargone Store Location",
+                  href: "/#contact"
                 }
               ]
             }

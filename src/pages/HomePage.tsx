@@ -128,7 +128,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Order Seed Pack",
-                href: "#contact"
+                href: "/shop"
               }
             },
             {
@@ -143,7 +143,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Order Seed Pack",
-                href: "#contact"
+                href: "/shop"
               }
             },
             {
@@ -158,7 +158,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Order Seed Pack",
-                href: "#contact"
+                href: "/shop"
               }
             },
             {
@@ -173,7 +173,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Order Seed Pack",
-                href: "#contact"
+                href: "/shop"
               }
             },
             {
@@ -188,7 +188,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Order Seed Pack",
-                href: "#contact"
+                href: "/shop"
               }
             },
             {
@@ -203,7 +203,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Order Seed Pack",
-                href: "#contact"
+                href: "/shop"
               }
             }
           ]}

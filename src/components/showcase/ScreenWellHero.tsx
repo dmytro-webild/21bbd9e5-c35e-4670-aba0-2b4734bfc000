@@ -134,6 +134,91 @@ export default function ScreenWellHero({
     shaft.renderOrder = 0;
     scene.add(shaft);
 
+    // ─── 3D Agri-Drone Construction ──────────────────────────────────────────
+    const droneGroup = new THREE.Group();
+    const bodyMat = new THREE.MeshBasicMaterial({ color: 0x123d27 });
+    const trimMat = new THREE.MeshBasicMaterial({ color: 0xd5a843 });
+    const rotorMat = new THREE.MeshBasicMaterial({ color: 0x4b9b48, transparent: true, opacity: 0.85 });
+    const lensMat = new THREE.MeshBasicMaterial({ color: 0x6fbf6c });
+
+    // Main pod
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.22, 0.9), bodyMat);
+    droneGroup.add(body);
+
+    // Gold trim line
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.05, 0.4), trimMat);
+    trim.position.y = 0.02;
+    droneGroup.add(trim);
+
+    // Camera gimbal
+    const gimbal = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), lensMat);
+    gimbal.position.set(0, -0.16, 0.35);
+    droneGroup.add(gimbal);
+
+    // Arms & Rotors
+    const rotors: THREE.Mesh[] = [];
+    const armPositions = [
+      [0.65, 0.55],
+      [-0.65, 0.55],
+      [0.65, -0.55],
+      [-0.65, -0.55]
+    ];
+
+    armPositions.forEach(([ax, az]) => {
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.9), bodyMat);
+      arm.rotation.z = Math.PI / 2;
+      arm.rotation.y = Math.atan2(az, ax);
+      arm.position.set(ax * 0.5, 0, az * 0.5);
+      droneGroup.add(arm);
+
+      const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.12, 12), trimMat);
+      motor.position.set(ax, 0.06, az);
+      droneGroup.add(motor);
+
+      // Spinning propeller disc
+      const rotor = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.01, 0.08), rotorMat);
+      rotor.position.set(ax, 0.14, az);
+      rotors.push(rotor);
+      droneGroup.add(rotor);
+    });
+
+    droneGroup.scale.setScalar(0.7);
+    droneGroup.position.set(0, topY + 1.2, -1.8);
+    scene.add(droneGroup);
+
+    // ─── Floating Greenery & Foliage Leaf Particles ──────────────────────────
+    const leafCount = isMobile ? 300 : 600;
+    const leafGeo = new THREE.BufferGeometry();
+    const leafPositions = new Float32Array(leafCount * 3);
+    const leafColors = new Float32Array(leafCount * 3);
+
+    for (let i = 0; i < leafCount; i++) {
+      const r = (Math.random() * 0.8 + 0.2) * RADIUS;
+      const theta = Math.random() * Math.PI * 2;
+      const yPos = topY - Math.random() * (topY - floorY + 4);
+      leafPositions[i * 3] = Math.cos(theta) * r;
+      leafPositions[i * 3 + 1] = yPos;
+      leafPositions[i * 3 + 2] = Math.sin(theta) * r;
+
+      // Lush green to gold hues
+      const isGold = Math.random() > 0.75;
+      leafColors[i * 3] = isGold ? 0.83 : 0.29; // R
+      leafColors[i * 3 + 1] = isGold ? 0.66 : 0.61; // G
+      leafColors[i * 3 + 2] = isGold ? 0.26 : 0.28; // B
+    }
+
+    leafGeo.setAttribute("position", new THREE.BufferAttribute(leafPositions, 3));
+    leafGeo.setAttribute("color", new THREE.BufferAttribute(leafColors, 3));
+    const leafMat = new THREE.PointsMaterial({
+      size: 0.18,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.85,
+      depthTest: false
+    });
+    const leafParticles = new THREE.Points(leafGeo, leafMat);
+    scene.add(leafParticles);
+
     const textureLoader = new THREE.TextureLoader();
     textureLoader.setCrossOrigin("anonymous");
     const videos: HTMLVideoElement[] = [];
@@ -326,6 +411,30 @@ export default function ScreenWellHero({
       camera.up.set(Math.sin(roll), 0, -Math.cos(roll));
       camera.lookAt(pointer.x * 0.9, camY - 10, pointer.y * 0.9);
 
+      // Animate Agri-Drone flight path & rotors
+      rotors.forEach((r) => {
+        r.rotation.y += 0.45;
+      });
+      droneGroup.position.set(
+        pointer.x * 0.6 + Math.sin(now * 0.002) * 0.3,
+        camY - 1.8 + Math.cos(now * 0.003) * 0.15,
+        -1.4 + Math.sin(now * 0.0015) * 0.4
+      );
+      droneGroup.rotation.z = -pointer.x * 0.25;
+      droneGroup.rotation.x = 0.15 + Math.sin(now * 0.002) * 0.08;
+
+      // Animate foliage leaf particles
+      leafParticles.rotation.y += 0.0015;
+      const leafPosAttr = leafGeo.attributes.position as THREE.BufferAttribute;
+      const posArr = leafPosAttr.array as Float32Array;
+      for (let i = 0; i < leafCount; i++) {
+        posArr[i * 3 + 1] += 0.015;
+        if (posArr[i * 3 + 1] > topY + 2) {
+          posArr[i * 3 + 1] = floorY - 2;
+        }
+      }
+      leafPosAttr.needsUpdate = true;
+
       for (const ring of rings) {
         for (const child of ring.children) {
           const mesh = child as THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
@@ -362,6 +471,12 @@ export default function ScreenWellHero({
         v.removeAttribute("src");
         v.load();
       });
+      bodyMat.dispose();
+      trimMat.dispose();
+      rotorMat.dispose();
+      lensMat.dispose();
+      leafGeo.dispose();
+      leafMat.dispose();
       geometry.dispose();
       roundedMask.dispose();
       shaft.geometry.dispose();
@@ -384,40 +499,44 @@ export default function ScreenWellHero({
         <div ref={fadeRef} className="pointer-events-none absolute inset-0 bg-[#092719] opacity-0" />
         <div ref={copyRef} className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-6 px-5 text-center will-change-transform">
           {readoutCaption && (
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#123D27]/80 border border-[#4B9B48]/40 px-3.5 py-1 text-xs font-mono tracking-wider text-[#D5A843] backdrop-blur-md">
-              <span className="inline-block size-1.5 rounded-full bg-[#4B9B48] animate-pulse" />
-              {readoutCaption}
+            <div className="inline-flex items-center gap-3 rounded-full bg-[#123D27]/90 border border-[#4B9B48] px-4 py-1.5 text-xs font-mono tracking-wider text-[#D5A843] backdrop-blur-md shadow-xl">
+              <span className="relative flex size-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4B9B48] opacity-75" />
+                <span className="relative inline-flex size-2.5 rounded-full bg-[#4B9B48]" />
+              </span>
+              <span>🛸 AGRI-DRONE CAM-01 • {readoutCaption} • GREENNESS: 98.4%</span>
             </div>
           )}
           <h1
             className={cn(
-              "max-w-[14ch] text-balance text-[clamp(2.5rem,6.5vw,6rem)] font-extrabold leading-[1.02] tracking-tight text-white drop-shadow-[0_10px_35px_rgba(0,0,0,0.8)]",
+              "max-w-[15ch] text-balance text-[clamp(2.5rem,6.5vw,6rem)] font-extrabold leading-[1.02] tracking-tight text-white drop-shadow-[0_10px_35px_rgba(0,0,0,0.9)]",
               titleClassName
             )}
           >
             {title}
           </h1>
           {description && (
-            <p className="max-w-[50ch] text-balance text-base md:text-lg text-[#F5F8F3]/90 font-sans leading-relaxed drop-shadow-md">
+            <p className="max-w-[52ch] text-balance text-base md:text-lg text-[#F5F8F3]/95 font-sans leading-relaxed drop-shadow-md">
               {description}
             </p>
           )}
           {(primaryButton || secondaryButton) && (
-            <div className="pointer-events-auto flex flex-wrap justify-center gap-3 mt-2">
+            <div className="pointer-events-auto flex flex-wrap justify-center gap-3.5 mt-2">
+              <a
+                href="/shop"
+                className="btn-primary inline-flex h-12 items-center justify-center rounded-[var(--radius-button,999px)] bg-[#4B9B48] px-7 text-sm font-bold text-white shadow-xl transition-all hover:scale-105 hover:bg-[#4B9B48]/90 active:scale-95 gap-2"
+              >
+                <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span>Shop Seed Catalogue</span>
+              </a>
               {primaryButton && (
                 <a
                   href={primaryButton.href}
-                  className="btn-primary inline-flex h-11 items-center justify-center rounded-[var(--radius-button,999px)] bg-[#4B9B48] px-6 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#4B9B48]/90"
+                  className="btn-secondary inline-flex h-12 items-center justify-center rounded-[var(--radius-button,999px)] border border-[#4B9B48]/60 bg-[#123D27]/80 px-6 text-sm font-semibold text-white backdrop-blur-md transition-all hover:scale-105 hover:bg-[#123D27]"
                 >
                   {primaryButton.text}
-                </a>
-              )}
-              {secondaryButton && (
-                <a
-                  href={secondaryButton.href}
-                  className="btn-secondary inline-flex h-11 items-center justify-center rounded-[var(--radius-button,999px)] border border-[#4B9B48]/50 bg-[#123D27]/60 px-6 text-sm font-semibold text-white backdrop-blur-md transition-transform hover:scale-105 hover:bg-[#123D27]"
-                >
-                  {secondaryButton.text}
                 </a>
               )}
             </div>

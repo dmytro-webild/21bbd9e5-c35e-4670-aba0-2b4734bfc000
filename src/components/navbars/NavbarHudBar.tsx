@@ -5,6 +5,7 @@ import { AnimatePresence, animate, motion, useMotionValueEvent, useMotionValue, 
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import CornerTicks from "@/components/kit/CornerTicks";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import { useCart } from "@/utils/cartContext";
 
 type NavItem = { name: string; href: string };
 type Button = { text: string; href: string };
@@ -24,6 +25,19 @@ const Chevron = () => (
     <svg viewBox="0 0 12 12" className="size-[0.625rem]" fill="none" stroke="currentColor" strokeWidth="1.5">
       <path d="M4.5 2.5 8 6l-3.5 3.5" />
     </svg>
+  </div>
+);
+
+const CartIcon = ({ count }: { count: number }) => (
+  <div className="relative flex items-center justify-center">
+    <svg className="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+    </svg>
+    {count > 0 && (
+      <span className="absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full bg-[#D5A843] text-[11px] font-bold text-[#092719] animate-bounce shadow-md">
+        {count}
+      </span>
+    )}
   </div>
 );
 
@@ -50,6 +64,7 @@ const NavbarHudBar = ({
   const y = useMotionValue("0%");
   const hidden = useRef(false);
   const navRef = useRef<HTMLElement>(null);
+  const { totalCount, lastAddedName, clearLastAdded } = useCart();
 
   useEffect(() => {
     navRef.current?.toggleAttribute("data-solid", scrollY.get() > 8);
@@ -102,12 +117,35 @@ const NavbarHudBar = ({
           )}
 
           <div className="flex shrink-0 items-center gap-[0.5rem]">
+            <a
+              href="/cart"
+              className="relative flex h-[2.625rem] items-center gap-2 rounded-[var(--radius)] border border-[#4B9B48]/40 bg-[#123D27]/80 px-3 text-sm font-medium text-white backdrop-blur-md transition-all hover:border-[#4B9B48] hover:bg-[#123D27]"
+              title="View Shopping Cart"
+            >
+              <CartIcon count={totalCount} />
+              <span className="hidden sm:inline font-mono text-xs text-[#D5A843] font-semibold">
+                Cart {totalCount > 0 && `(${totalCount})`}
+              </span>
+            </a>
+
+            <a
+              href="/account"
+              className="hidden sm:inline-flex h-[2.625rem] items-center gap-1.5 rounded-[var(--radius)] border border-[color-mix(in_srgb,var(--deep-foreground)_22%,transparent)] px-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
+              title="Farmer Account Dashboard"
+            >
+              <svg className="size-4 text-[#4B9B48]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <span>Account</span>
+            </a>
+
             {primaryButton && (
-              <a href={primaryButton.href} className="btn-secondary hidden gap-[0.75rem] pr-[0.625rem] sm:inline-flex">
+              <a href={primaryButton.href} className="btn-secondary hidden gap-[0.75rem] pr-[0.625rem] min-[94.5rem]:inline-flex">
                 <p className="btn-label">{primaryButton.text}</p>
                 <Chevron />
               </a>
             )}
+
             <button
               type="button"
               aria-expanded={open}
@@ -120,6 +158,28 @@ const NavbarHudBar = ({
             </button>
           </div>
         </div>
+
+        <AnimatePresence>
+          {lastAddedName && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="absolute right-4 top-16 z-50 flex items-center gap-3 rounded-lg border border-[#4B9B48] bg-[#092719] px-4 py-3 text-sm text-white shadow-2xl backdrop-blur-xl"
+            >
+              <span className="flex size-2 rounded-full bg-[#4B9B48] animate-ping" />
+              <p>
+                Added <strong className="text-[#D5A843]">{lastAddedName}</strong> to seed cart!
+              </p>
+              <a href="/cart" className="ml-2 rounded bg-[#4B9B48] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#4B9B48]/90">
+                View Cart
+              </a>
+              <button type="button" onClick={clearLastAdded} className="text-gray-400 hover:text-white">
+                ✕
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.nav>
 
       <AnimatePresence>
