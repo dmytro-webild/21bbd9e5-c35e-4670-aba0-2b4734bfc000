@@ -145,7 +145,7 @@ export default function Layout() {
           ]}
           copyright="© 1975-2026 Jain Beej Bhandar. All rights reserved."
           backToTop="Back to top"
-          imageSrc="https://img.b2bpic.net/free-photo/horizontal-shot-wheat-spike-field-time-sunset-breathtaking-clouds_181624-5561.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/horizontal-shot-wheat-spike-field-time-sunset-breathtaking-clouds_181624-5561.jpg?_wi=1"
           imageAlt="Golden wheat crop at sunset in Khargone farmland"
           ariaLabel="Site footer"
         />
