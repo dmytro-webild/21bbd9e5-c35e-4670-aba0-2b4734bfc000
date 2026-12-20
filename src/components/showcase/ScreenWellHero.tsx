@@ -23,14 +23,14 @@ type ScreenWellHeroProps = {
 };
 
 const DEFAULT_SCREENS = [
-  "photo://syngenta golden wheat seeds bag harvest",
-  "photo://agrawal biotech dhanras wheat seeds bag golden wheat",
-  "photo://advanta red chilli seeds packet fresh red chilli peppers",
-  "photo://star seeds soybean seed pack agriculture",
-  "photo://rashi bt cotton seeds packet raw cotton boll",
-  "photo://nuziveedu cotton seeds bag cotton field",
-  "photo://nuziveedu hybrid maize corn seeds harvest",
-  "photo://watermelon seeds packet ripe fresh watermelon slice",
+  "https://img.b2bpic.net/free-photo/wheat-grains-bowl-wheat-popcorn-bowl-wheat-seed-rustic_114579-1320.jpg",
+  "https://img.b2bpic.net/free-photo/farmer-holding-crops-field_342744-574.jpg",
+  "https://img.b2bpic.net/free-photo/top-view-circle-red-hot-peppers-pay-leaves-black-surface_140725-90894.jpg",
+  "https://img.b2bpic.net/free-photo/variety-legumes-assorted-glass-bowls-pile-straw-marble-background_114579-23642.jpg",
+  "https://img.b2bpic.net/free-photo/composition-pretty-mother-s-day-elements_23-2148888542.jpg",
+  "https://img.b2bpic.net/free-photo/horizontal-shot-wheat-spike-field-time-sunset-breathtaking-clouds_181624-5561.jpg?_wi=1",
+  "https://img.b2bpic.net/free-photo/side-view-corn-seeds-cut-corn-cutting-board-wooden-table_141793-10875.jpg",
+  "https://img.b2bpic.net/free-photo/pieces-red-watermelon-green-background_23-2148134898.jpg",
 ];
 
 const RADIUS = 5;
