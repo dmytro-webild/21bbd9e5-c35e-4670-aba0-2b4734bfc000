@@ -8,14 +8,14 @@ import ContactTickForm from "@/components/sections/contact/ContactTickForm";
 import LoaderSignalDot from "@/components/loaders/LoaderSignalDot";
 
 const PRODUCT_SCREENS = [
-  "photo://syngenta golden wheat seeds bag harvest",
-  "photo://agrawal biotech dhanras wheat seeds bag golden wheat",
-  "photo://advanta red chilli seeds packet fresh red chilli peppers",
-  "photo://star seeds soybean seed pack agriculture",
-  "photo://rashi bt cotton seeds packet raw cotton boll",
-  "photo://nuziveedu cotton seeds bag cotton field",
-  "photo://nuziveedu hybrid maize corn seeds harvest",
-  "photo://watermelon seeds packet ripe fresh watermelon slice",
+  "https://img.b2bpic.net/free-photo/man-room-with-solid-fuel-boiler-working-biofuel-economical-heating_169016-14792.jpg",
+  "https://img.b2bpic.net/free-photo/sandbags-stacked-top-each-other_181624-7712.jpg",
+  "https://img.b2bpic.net/free-photo/close-up-red-peppers_1122-1396.jpg",
+  "https://img.b2bpic.net/free-photo/soybean-seeds-wooden-floor-hemp-sacks-food-nutrition-concept_1150-26311.jpg",
+  "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg?_wi=1",
+  "https://img.b2bpic.net/free-photo/green-cornfield-clear-blue-sky_181624-5861.jpg",
+  "https://img.b2bpic.net/free-photo/corn-background_93675-129219.jpg",
+  "https://img.b2bpic.net/free-photo/slices-juicy-tasty-watermelon-white-plate_2829-19991.jpg",
 ];
 
 export default function HomePage() {
@@ -68,44 +68,44 @@ export default function HomePage() {
             {
               title: "Syngenta Wheat Seeds (20 kg)",
               readout: "₹1500 (25% OFF)",
-              imageSrc: "photo://syngenta golden wheat seeds bag harvest",
-              imageAlt: "Syngenta Wheat Seeds 20kg bag"
+              imageSrc: "https://img.b2bpic.net/free-photo/barley-grains-out-bowl-marble-surface-with-bread-slices_114579-47865.jpg",
+              imageAlt: "Barley grains out of bowl on marble surface with bread slices"
             },
             {
               title: "Agrawal Biotech Dhanras Wheat",
               readout: "₹2000 (20% OFF)",
-              imageSrc: "photo://agrawal biotech dhanras wheat seeds bag golden wheat",
-              imageAlt: "Agrawal Biotech Dhanras Wheat 40kg bag"
+              imageSrc: "https://img.b2bpic.net/free-photo/tractor-trailer-full-wheat-seeds-field_342744-561.jpg",
+              imageAlt: "Tractor trailer full of wheat seeds in the field"
             },
             {
               title: "Advanta Chilli Mirchi Seeds",
               readout: "₹2000 (20% OFF)",
-              imageSrc: "photo://advanta red chilli seeds packet fresh red chilli peppers",
-              imageAlt: "Advanta Chilli Mirchi Seeds ID 51 SKU JBB-ADV-MIR-001"
+              imageSrc: "https://img.b2bpic.net/free-photo/front-view-red-green-peppers-hot-peppers-wooden-box-red-white-checkered-tablecloth-notebook-red-pencil-woman-hand-nude-background_140725-139480.jpg",
+              imageAlt: "Front view red and green peppers hot peppers in wooden box red white checkered tablecloth notebook red pencil in woman h"
             },
             {
               title: "Star Seeds & Ankur Soybean",
               readout: "₹700 (30% OFF)",
-              imageSrc: "photo://star seeds soybean seed pack agriculture",
-              imageAlt: "Star Seeds and Ankur Soybean seed bag"
+              imageSrc: "https://img.b2bpic.net/free-photo/soy-sauce-soy-bean-wooden-table_1150-13494.jpg",
+              imageAlt: "Soy sauce and soy bean on wooden table."
             },
             {
               title: "Rashi & Nuziveedu Bt Cotton",
               readout: "₹930 (38% OFF)",
-              imageSrc: "photo://rashi bt cotton seeds packet raw cotton boll",
-              imageAlt: "Rashi and Nuziveedu Bt Cotton seed packets"
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg?_wi=1",
+              imageAlt: "rashi bt cotton seeds packet raw cotton boll"
             },
             {
               title: "Rashi & Nuziveedu Hybrid Maize",
               readout: "₹930 (38% OFF)",
-              imageSrc: "photo://nuziveedu hybrid maize corn seeds harvest",
-              imageAlt: "Hybrid Maize corn seeds"
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-yellow-corns-raw-with-green-leaves-white-desk-food-meal-color-corn_140725-25203.jpg",
+              imageAlt: "A top view yellow corns raw with green leaves on white desk, food meal color corn"
             },
             {
               title: "SHNA Hybrid Watermelon",
               readout: "High Yield Hybrid",
-              imageSrc: "photo://watermelon seeds packet ripe fresh watermelon slice",
-              imageAlt: "SHNA Hybrid Watermelon seeds"
+              imageSrc: "https://img.b2bpic.net/free-photo/tropical-fruits-composition_23-2151603837.jpg",
+              imageAlt: "Tropical fruits composition"
             }
           ]}
         />
@@ -218,14 +218,14 @@ export default function HomePage() {
             {
               name: "Rajesh Singh",
               role: "Progressive Farmer",
-              imageSrc: "photo://south asian agronomist farmer inspecting corn field farm agriculture production concept",
-              imageAlt: "South asian agronomist farmer inspecting corn field farm Agriculture production concept"
+              imageSrc: "https://img.b2bpic.net/free-photo/young-farmer-taking-care-his-business_329181-15943.jpg",
+              imageAlt: "Young farmer taking care of his business"
             },
             {
               name: "Sunita Devi",
               role: "Agriculture Lead",
-              imageSrc: "photo://indian farmer holding tablet in green farmland",
-              imageAlt: "Indian farmer holding tablet in green farmland"
+              imageSrc: "https://img.b2bpic.net/free-photo/aged-farmer-with-smartphone-hands-standing-greenhouse_7502-8040.jpg",
+              imageAlt: "Aged farmer with smartphone in hands standing at greenhouse"
             },
             {
               name: "Vijay Kumar",
