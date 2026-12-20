@@ -95,23 +95,23 @@ export default function Layout() {
               title: "Seed Catalogue",
               links: [
                 {
-                  text: "Agrawal Biotech Soybean",
+                  text: "Syngenta Wheat (20 kg)",
                   href: "/shop"
                 },
                 {
-                  text: "Syngenta Wheat Seeds",
+                  text: "Agrawal Dhanras Wheat (40 kg)",
                   href: "/shop"
                 },
                 {
-                  text: "Mahyco Maize Seeds",
+                  text: "Advanta Chilli Mirchi Seeds",
                   href: "/shop"
                 },
                 {
-                  text: "Bt Cotton Seeds",
+                  text: "Rashi & Nuziveedu Bt Cotton",
                   href: "/shop"
                 },
                 {
-                  text: "Hybrid Maize & Watermelon",
+                  text: "Star Seeds, Ankur & Mahyco",
                   href: "/shop"
                 }
               ]

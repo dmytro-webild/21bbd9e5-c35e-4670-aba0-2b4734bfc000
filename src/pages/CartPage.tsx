@@ -70,20 +70,11 @@ export default function CartPage() {
                   <div className="kit-card w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-[var(--radius-card)] p-5 border border-border shadow-sm">
                     <div className="flex items-center gap-4">
                       <div className="relative size-20 rounded-[var(--radius)] overflow-hidden border border-border shrink-0 bg-muted">
-                        {item.imageSrc.includes("uploaded-") ? (
-                          <img
-                            src={item.imageSrc}
-                            alt={item.name}
-                            className="h-[130%] w-full object-cover object-bottom"
-                            style={{ transform: "translateY(-12%) scale(1.15)", transformOrigin: "bottom center" }}
-                          />
-                        ) : (
-                          <img
-                            src={item.imageSrc}
-                            alt={item.name}
-                            className="size-full object-cover"
-                          />
-                        )}
+                        <img
+                          src={item.imageSrc}
+                          alt={item.name}
+                          className="size-full object-cover"
+                        />
                       </div>
                       <div className="space-y-1">
                         <span className="font-mono text-[length:var(--text-label)] uppercase text-accent-foreground">
@@ -91,7 +82,7 @@ export default function CartPage() {
                         </span>
                         <h3 className="text-[length:var(--text-h3)] text-card-foreground leading-snug">{item.name}</h3>
                         <p className="text-sm font-semibold font-mono text-primary">
-                          ₹{item.price.toLocaleString("en-IN")} per bag
+                          ₹{item.price} per bag
                         </p>
                       </div>
                     </div>
@@ -121,7 +112,7 @@ export default function CartPage() {
                       {/* Subtotal */}
                       <div className="text-right">
                         <p className="text-lg font-bold font-mono text-card-foreground">
-                          ₹{(item.price * item.quantity).toLocaleString("en-IN")}
+                          ₹{item.price * item.quantity}
                         </p>
                       </div>
 
@@ -187,7 +178,7 @@ export default function CartPage() {
                 <div className="space-y-3 text-sm border-t border-border pt-4">
                   <div className="flex justify-between text-muted-foreground">
                     <span>Bag Subtotal ({totalCount} items)</span>
-                    <span className="font-mono text-card-foreground font-semibold">₹{totalPrice.toLocaleString("en-IN")}</span>
+                    <span className="font-mono text-card-foreground font-semibold">₹{totalPrice}</span>
                   </div>
                   <div className="flex justify-between text-muted-foreground">
                     <span>MP Farmer Express Delivery</span>
@@ -207,7 +198,7 @@ export default function CartPage() {
                   <div className="border-t border-border pt-3 flex justify-between items-baseline">
                     <span className="text-lg font-bold text-card-foreground">Grand Total</span>
                     <span className="text-2xl font-bold font-mono text-primary">
-                      ₹{finalTotal.toLocaleString("en-IN")}
+                      ₹{finalTotal}
                     </span>
                   </div>
                 </div>

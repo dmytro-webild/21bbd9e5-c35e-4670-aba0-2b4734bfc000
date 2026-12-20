@@ -278,7 +278,7 @@ export default function CheckoutPage() {
                       <p className="text-muted-foreground">Qty: {item.quantity} ({item.period})</p>
                     </div>
                     <span className="font-mono text-card-foreground font-semibold">
-                      ₹{(item.price * item.quantity).toLocaleString("en-IN")}
+                      ₹{item.price * item.quantity}
                     </span>
                   </div>
                 ))}
@@ -287,7 +287,7 @@ export default function CheckoutPage() {
               <div className="space-y-2 border-t border-border pt-4 text-sm">
                 <div className="flex justify-between text-muted-foreground">
                   <span>Items ({totalCount})</span>
-                  <span className="font-mono text-card-foreground font-semibold">₹{totalPrice.toLocaleString("en-IN")}</span>
+                  <span className="font-mono text-card-foreground font-semibold">₹{totalPrice}</span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
                   <span>Fast Farmland Shipping</span>
@@ -295,7 +295,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex justify-between text-lg font-bold text-card-foreground pt-2 border-t border-border">
                   <span>Total Amount</span>
-                  <span className="text-primary font-mono">₹{totalPrice.toLocaleString("en-IN")}</span>
+                  <span className="text-primary font-mono">₹{totalPrice}</span>
                 </div>
               </div>
 

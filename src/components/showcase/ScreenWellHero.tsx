@@ -23,14 +23,14 @@ type ScreenWellHeroProps = {
 };
 
 const DEFAULT_SCREENS = [
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299381-qmk87ogk.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299383-ae28ta26.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299385-ba1iuoe8.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299386-tdlrvz73.png",
-  "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg",
-  "https://img.b2bpic.net/free-photo/fluffy-cotton-plant-with-buds_23-2151104691.jpg",
-  "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg",
+  "photo://syngenta golden wheat seeds bag harvest",
+  "photo://agrawal biotech dhanras wheat seeds bag golden wheat",
+  "photo://advanta red chilli seeds packet fresh red chilli peppers",
+  "photo://star seeds soybean seed pack agriculture",
+  "photo://rashi bt cotton seeds packet raw cotton boll",
+  "photo://nuziveedu cotton seeds bag cotton field",
+  "photo://nuziveedu hybrid maize corn seeds harvest",
+  "photo://watermelon seeds packet ripe fresh watermelon slice",
 ];
 
 const RADIUS = 5;

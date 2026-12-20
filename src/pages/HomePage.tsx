@@ -8,14 +8,14 @@ import ContactTickForm from "@/components/sections/contact/ContactTickForm";
 import LoaderSignalDot from "@/components/loaders/LoaderSignalDot";
 
 const PRODUCT_SCREENS = [
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299381-qmk87ogk.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299383-ae28ta26.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299385-ba1iuoe8.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299386-tdlrvz73.png",
-  "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg",
-  "https://img.b2bpic.net/free-photo/fluffy-cotton-plant-with-buds_23-2151104691.jpg",
-  "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg",
+  "photo://syngenta golden wheat seeds bag harvest",
+  "photo://agrawal biotech dhanras wheat seeds bag golden wheat",
+  "photo://advanta red chilli seeds packet fresh red chilli peppers",
+  "photo://star seeds soybean seed pack agriculture",
+  "photo://rashi bt cotton seeds packet raw cotton boll",
+  "photo://nuziveedu cotton seeds bag cotton field",
+  "photo://nuziveedu hybrid maize corn seeds harvest",
+  "photo://watermelon seeds packet ripe fresh watermelon slice",
 ];
 
 export default function HomePage() {
@@ -35,7 +35,7 @@ export default function HomePage() {
           readoutCaption="JBB SINCE 1975 • KHARGONE, MADHYA PRADESH"
           primaryButton={{
             text: "Explore Products",
-            href: "#pricing"
+            href: "/shop"
           }}
           secondaryButton={{
             text: "Discover Our Legacy",
@@ -48,10 +48,10 @@ export default function HomePage() {
       <div id="cta" data-webild-section="CtaParticleRock" data-webild-section-id="CtaParticleRock-1" data-section="cta">
         <CtaParticleRock
           title="Certified Seeds for Every Season"
-          description="Browse our curated selection of high-yield Soybean, Cotton, Maize, and Watermelon seed varieties tailored for Madhya Pradesh's soil."
+          description="Browse our curated selection of high-yield Wheat, Chilli, Soybean, Cotton, Maize, and Watermelon seed varieties tailored for Madhya Pradesh's soil."
           primaryButton={{
             text: "Explore Seed Catalogue",
-            href: "#pricing"
+            href: "/shop"
           }}
           secondaryButton={{
             text: "Contact Our Team",
@@ -66,46 +66,46 @@ export default function HomePage() {
           title="Our Premium Seed Varieties & Field Results"
           items={[
             {
-              title: "Agrawal Biotech Soybean Seeds",
-              readout: "30 kg Bag",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png?_wi=1",
-              imageAlt: "Agrawal Biotech Soybean Seeds 30kg bag"
+              title: "Syngenta Wheat Seeds (20 kg)",
+              readout: "₹1500 (25% OFF)",
+              imageSrc: "photo://syngenta golden wheat seeds bag harvest",
+              imageAlt: "Syngenta Wheat Seeds 20kg bag"
             },
             {
-              title: "Nuziveedu & Ankur Cotton Seeds",
-              readout: "Bt Cotton",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299381-qmk87ogk.png?_wi=1",
-              imageAlt: "Nuziveedu and Ankur Cotton Seeds packets"
+              title: "Agrawal Biotech Dhanras Wheat",
+              readout: "₹2000 (20% OFF)",
+              imageSrc: "photo://agrawal biotech dhanras wheat seeds bag golden wheat",
+              imageAlt: "Agrawal Biotech Dhanras Wheat 40kg bag"
             },
             {
-              title: "Mahyco & Star Hybrid Maize Seeds",
-              readout: "10 kg Pack",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299383-ae28ta26.png?_wi=1",
-              imageAlt: "Mahyco and Star Hybrid Maize Seeds"
+              title: "Advanta Chilli Mirchi Seeds",
+              readout: "₹2000 (20% OFF)",
+              imageSrc: "photo://advanta red chilli seeds packet fresh red chilli peppers",
+              imageAlt: "Advanta Chilli Mirchi Seeds ID 51 SKU JBB-ADV-MIR-001"
             },
             {
-              title: "SHNA Watermelon Seeds",
-              readout: "High Yield",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299385-ba1iuoe8.png?_wi=1",
-              imageAlt: "SHNA Watermelon Seeds"
+              title: "Star Seeds & Ankur Soybean",
+              readout: "₹700 (30% OFF)",
+              imageSrc: "photo://star seeds soybean seed pack agriculture",
+              imageAlt: "Star Seeds and Ankur Soybean seed bag"
             },
             {
-              title: "Khargone Seed Testing Plot",
-              readout: "98% Sprout",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg?_wi=1",
-              imageAlt: "Beautiful natural farmland landscape"
+              title: "Rashi & Nuziveedu Bt Cotton",
+              readout: "₹930 (38% OFF)",
+              imageSrc: "photo://rashi bt cotton seeds packet raw cotton boll",
+              imageAlt: "Rashi and Nuziveedu Bt Cotton seed packets"
             },
             {
-              title: "High Yield Cotton Field",
-              readout: "Plot 04",
-              imageSrc: "https://img.b2bpic.net/free-photo/fluffy-cotton-plant-with-buds_23-2151104691.jpg",
-              imageAlt: "Fluffy cotton plant with buds"
+              title: "Rashi & Nuziveedu Hybrid Maize",
+              readout: "₹930 (38% OFF)",
+              imageSrc: "photo://nuziveedu hybrid maize corn seeds harvest",
+              imageAlt: "Hybrid Maize corn seeds"
             },
             {
-              title: "Golden Wheat Crop Harvest",
-              readout: "Plot 12",
-              imageSrc: "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg?_wi=1",
-              imageAlt: "Golden grain harvest"
+              title: "SHNA Hybrid Watermelon",
+              readout: "High Yield Hybrid",
+              imageSrc: "photo://watermelon seeds packet ripe fresh watermelon slice",
+              imageAlt: "SHNA Hybrid Watermelon seeds"
             }
           ]}
         />
@@ -117,14 +117,59 @@ export default function HomePage() {
           title="Certified High-Yield Seed Catalogue"
           items={[
             {
-              name: "Agrawal Biotech Soybean",
-              price: "₹3,500.00",
-              period: "30 kg Bag",
-              description: "High yield, disease resistant soybean seed variety for maximum yield.",
+              name: "Syngenta Wheat (20 kg)",
+              price: "₹1500",
+              period: "MRP ₹2000 (25% OFF)",
+              description: "Product ID 133. Certified Syngenta wheat seeds with 98%+ germination rate.",
               features: [
-                "High Yield & Superior Quality",
-                "Disease Resistant Variety",
-                "Suitable for MP Soil"
+                "25% OFF • Saves ₹500",
+                "Product ID 133 • 20 kg Bag",
+                "98%+ Germination Rate"
+              ],
+              button: {
+                text: "Order Wheat Seeds",
+                href: "/shop"
+              }
+            },
+            {
+              name: "Agrawal Dhanras Wheat (40 kg)",
+              price: "₹2000",
+              period: "MRP ₹2500 (20% OFF)",
+              description: "Agrawal Biotech Dhanras golden wheat with high tillering and chapati quality.",
+              features: [
+                "20% OFF • Saves ₹500",
+                "40 kg Bag • Premium Luster",
+                "Disease & Drought Tolerant"
+              ],
+              button: {
+                text: "Order Wheat Seeds",
+                href: "/shop"
+              }
+            },
+            {
+              name: "Advanta Chilli Mirchi Seeds",
+              price: "₹2000",
+              period: "MRP ₹2500 (20% OFF)",
+              description: "Product ID 51 • SKU JBB-ADV-MIR-001. High pungency red chilli seeds.",
+              features: [
+                "20% OFF",
+                "WooCommerce ID 51 • SKU JBB-ADV-MIR-001",
+                "Heavy Flushing & High Market Price"
+              ],
+              button: {
+                text: "Order Chilli Seeds",
+                href: "/shop"
+              }
+            },
+            {
+              name: "Star Seeds / Ankur / Mahyco",
+              price: "₹700",
+              period: "MRP ₹1000 (30% OFF)",
+              description: "Certified Soybean & Hybrid seeds from Star Seeds, Ankur, and Mahyco.",
+              features: [
+                "30% OFF",
+                "Certified Seed Brands",
+                "Tested for MP Soil"
               ],
               button: {
                 text: "Order Seed Pack",
@@ -132,14 +177,14 @@ export default function HomePage() {
               }
             },
             {
-              name: "Eagle Soybean Seeds",
-              price: "₹3,500.00",
-              period: "30 kg Bag",
-              description: "Premium soybean seeds with better germination and strong growth.",
+              name: "Rashi / Nuziveedu / Ankur",
+              price: "₹930",
+              period: "MRP ₹1500 (38% OFF)",
+              description: "Bt Cotton & Hybrid Maize seeds (WooCommerce IDs 62-66, Category 20).",
               features: [
-                "Maximum Profit Yield",
-                "Certified Seed Quality",
-                "Grow Strong, Harvest More"
+                "38% OFF",
+                "WooCommerce IDs 62-66",
+                "High Boll Weight & Fiber Strength"
               ],
               button: {
                 text: "Order Seed Pack",
@@ -147,62 +192,17 @@ export default function HomePage() {
               }
             },
             {
-              name: "Green Gold Soybean",
-              price: "₹3,500.00",
-              period: "30 kg Bag",
-              description: "High yield soybean seeds for prosperous farming in Khargone region.",
+              name: "SHNA Hybrid Watermelon",
+              price: "Inquire",
+              period: "High-Yield Variety",
+              description: "Deep red sweet flesh watermelon hybrid seeds with high Brix rating.",
               features: [
-                "Greater Profit Potential",
-                "Better Seed Quality",
-                "Proven Germination Rate"
-              ],
-              button: {
-                text: "Order Seed Pack",
-                href: "/shop"
-              }
-            },
-            {
-              name: "Mahyco Hybrid Maize",
-              price: "₹700.00",
-              period: "per pack",
-              description: "Robust hybrid maize variety engineered for high grain yields.",
-              features: [
-                "High Grain Density",
-                "Disease & Pest Resistant",
-                "Khargone Soil Suitable"
-              ],
-              button: {
-                text: "Order Seed Pack",
-                href: "/shop"
-              }
-            },
-            {
-              name: "Nuziveedu Cotton Seeds",
-              price: "₹850.00",
-              period: "per pack",
-              description: "Trusted Bt cotton seeds for high fiber quality and superior yield.",
-              features: [
-                "High Fiber Quality",
-                "Pest Resistant Hybrid",
-                "Farmers' Favorite Brand"
-              ],
-              button: {
-                text: "Order Seed Pack",
-                href: "/shop"
-              }
-            },
-            {
-              name: "SHNA Watermelon Seeds",
-              price: "₹1,400.00",
-              period: "per pack",
-              description: "High yield watermelon seeds producing sweet, crisp, high-value fruits.",
-              features: [
-                "High Fruit Weight & Sweetness",
-                "Drought & Disease Tolerant",
+                "Deep Red Sweet Flesh",
+                "Brix Sweetness & Long Shelf Life",
                 "Fast Market Readiness"
               ],
               button: {
-                text: "Order Seed Pack",
+                text: "Order Watermelon Seeds",
                 href: "/shop"
               }
             }
@@ -218,38 +218,38 @@ export default function HomePage() {
             {
               name: "Rajesh Singh",
               role: "Progressive Farmer",
-              imageSrc: "https://img.b2bpic.net/free-photo/south-asian-agronomist-farmer-inspecting-corn-field-farm-agriculture-production-concept_627829-7343.jpg",
+              imageSrc: "photo://south asian agronomist farmer inspecting corn field farm agriculture production concept",
               imageAlt: "South asian agronomist farmer inspecting corn field farm Agriculture production concept"
             },
             {
               name: "Sunita Devi",
               role: "Agriculture Lead",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-holding-tablet_23-2149382232.jpg",
-              imageAlt: "Medium shot man holding tablet"
+              imageSrc: "photo://indian farmer holding tablet in green farmland",
+              imageAlt: "Indian farmer holding tablet in green farmland"
             },
             {
               name: "Vijay Kumar",
               role: "Crop Consultant",
-              imageSrc: "https://img.b2bpic.net/free-photo/farmer-standing-corn-field-inspecting-corn_181624-34704.jpg",
+              imageSrc: "photo://farmer standing in corn field inspecting corn",
               imageAlt: "Farmer standing in corn field inspecting corn."
             },
             {
-              name: "Lauren Hughes",
+              name: "Deepak Patidar",
               role: "Agronomy Specialist",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-science-assistant-agricultural-officer-greenhouse-farm-research-melon_1150-10591.jpg",
-              imageAlt: "Woman science Assistant, Agricultural Officer. in greenhouse farm research melon "
+              imageSrc: "photo://indian agronomy specialist in greenhouse research",
+              imageAlt: "Agronomy Specialist inspecting crop growth"
             },
             {
-              name: "Owen Fletcher",
+              name: "Rameshwar Patidar",
               role: "Seed Quality Auditor",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-with-beautiful-blond-hair-gentle-smile-dressed-green-robe-with-belt-is-working-greenhouse_197531-12285.jpg",
-              imageAlt: "Young woman with beautiful blond hair and gentle smile, dressed in green robe with belt is working in greenhouse"
+              imageSrc: "photo://seed quality auditor examining seed germination",
+              imageAlt: "Seed Quality Auditor examining seed germination"
             },
             {
-              name: "Leah Reid",
+              name: "Anita Verma",
               role: "Soil Health Advisor",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-white-laboratory-robe-examines-salad-cabbage-greenhouse-using-tablet_8353-7171.jpg",
-              imageAlt: "Woman in white laboratory robe examines salad and cabbage in a greenhouse using a tablet"
+              imageSrc: "photo://agricultural officer examining soil and crop health",
+              imageAlt: "Agricultural Officer examining soil and crop health"
             }
           ]}
         />
@@ -261,49 +261,49 @@ export default function HomePage() {
           title="⭐ Customer Reviews"
           items={[
             {
-              quote: "JBB seeds have consistently improved my yield year after year.",
+              quote: "Syngenta Wheat and Agrawal Dhanras seeds from JBB gave me exceptional yield in Khargone.",
               name: "Kishan L.",
-              role: "Farmer",
+              role: "Wheat Farmer",
               label: "Verified Buyer",
-              imageSrc: "https://img.b2bpic.net/free-photo/image-wheat-field-with-blue-sky_661209-297.jpg",
-              imageAlt: "Image of wheat field with blue sky",
-              href: "#pricing"
+              imageSrc: "photo://golden wheat field harvest sun",
+              imageAlt: "Golden wheat field harvest sun",
+              href: "/shop"
             },
             {
-              quote: "The service is outstanding. I trust JBB for all my farming needs.",
+              quote: "Rashi Bt Cotton and Advanta Mirchi seeds gave outstanding germination and disease resistance.",
               name: "Arjun P.",
-              role: "Customer",
+              role: "Cotton & Chilli Farmer",
               label: "Verified Buyer",
-              imageSrc: "https://img.b2bpic.net/free-photo/arrangement-with-cotton-flowers-wooden-background_23-2148446588.jpg",
-              imageAlt: "Arrangement with cotton flowers on wooden background",
-              href: "#pricing"
+              imageSrc: "photo://ripe red chilli peppers field",
+              imageAlt: "Ripe red chilli peppers field",
+              href: "/shop"
             },
             {
-              quote: "Genuine quality seeds that never disappoint. Highly recommended.",
+              quote: "Genuine quality seeds that never disappoint. Star Seeds and Mahyco delivered high pod count.",
               name: "Meera B.",
-              role: "Farmer",
+              role: "Soybean Farmer",
               label: "Verified Buyer",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-red-corn-kernels-table_23-2148283096.jpg",
-              imageAlt: "Close-up red corn kernels on table",
-              href: "#pricing"
+              imageSrc: "photo://green soybean field lush",
+              imageAlt: "Green soybean field lush",
+              href: "/shop"
             },
             {
-              quote: "Been buying from Jain Beej Bhandar since decades.",
+              quote: "Been buying from Jain Beej Bhandar since 1975. Best prices and official brand warranty.",
               name: "Suresh Y.",
-              role: "Customer",
+              role: "Progressive Farmer",
               label: "Verified Buyer",
-              imageSrc: "https://img.b2bpic.net/free-photo/selective-focus-shot-group-green-sprouts-growing-out-from-soil_181624-30096.jpg",
-              imageAlt: "Selective focus shot of a group of green sprouts growing out from the soil",
-              href: "#pricing"
+              imageSrc: "photo://healthy green crop sprouts soil",
+              imageAlt: "Healthy green crop sprouts soil",
+              href: "/shop"
             },
             {
-              quote: "The experts here really know their seeds. Great variety.",
+              quote: "The seed experts here really know their crop varieties. Fast delivery and reliable quality.",
               name: "Ramesh K.",
-              role: "Farmer",
+              role: "Watermelon & Maize Farmer",
               label: "Verified Buyer",
-              imageSrc: "https://img.b2bpic.net/free-photo/organic-honeydew-harvest-nature-garden_53876-31658.jpg",
-              imageAlt: "Organic honeydew harvest nature garden",
-              href: "#pricing"
+              imageSrc: "photo://ripe fresh watermelon harvest field",
+              imageAlt: "Ripe fresh watermelon harvest field",
+              href: "/shop"
             }
           ]}
         />

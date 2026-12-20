@@ -5,12 +5,12 @@ const STORAGE_KEY = "jbb_seed_cart_v1";
 
 const INITIAL_ITEMS: CartItem[] = [
   {
-    id: "agrawal-soybean",
-    name: "Agrawal Biotech Soybean Seeds",
-    category: "Soybean",
-    price: 3500,
-    period: "30 kg Bag",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png",
+    id: "syngenta-wheat-20kg",
+    name: "Syngenta Wheat Seeds (20 kg)",
+    category: "Wheat",
+    price: 1500,
+    period: "20 kg Bag",
+    imageSrc: "photo://syngenta golden wheat seeds bag harvest",
     quantity: 1
   }
 ];
