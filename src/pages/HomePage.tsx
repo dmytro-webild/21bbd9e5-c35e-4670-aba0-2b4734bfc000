@@ -68,31 +68,31 @@ export default function HomePage() {
             {
               title: "Agrawal Biotech Soybean Seeds",
               readout: "30 kg Bag",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png?_wi=1",
               imageAlt: "Agrawal Biotech Soybean Seeds 30kg bag"
             },
             {
               title: "Nuziveedu & Ankur Cotton Seeds",
               readout: "Bt Cotton",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299381-qmk87ogk.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299381-qmk87ogk.png?_wi=1",
               imageAlt: "Nuziveedu and Ankur Cotton Seeds packets"
             },
             {
               title: "Mahyco & Star Hybrid Maize Seeds",
               readout: "10 kg Pack",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299383-ae28ta26.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299383-ae28ta26.png?_wi=1",
               imageAlt: "Mahyco and Star Hybrid Maize Seeds"
             },
             {
               title: "SHNA Watermelon Seeds",
               readout: "High Yield",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299385-ba1iuoe8.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299385-ba1iuoe8.png?_wi=1",
               imageAlt: "SHNA Watermelon Seeds"
             },
             {
               title: "Khargone Seed Testing Plot",
               readout: "98% Sprout",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg?_wi=1",
               imageAlt: "Beautiful natural farmland landscape"
             },
             {
@@ -104,7 +104,7 @@ export default function HomePage() {
             {
               title: "Golden Wheat Crop Harvest",
               readout: "Plot 12",
-              imageSrc: "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg?_wi=1",
               imageAlt: "Golden grain harvest"
             }
           ]}
