@@ -23,11 +23,11 @@ export type GalleryFieldRailProps = {
 };
 
 const defaultItems: FieldItem[] = [
-  { title: "Agrawal Biotech Soybean", readout: "30 kg Bag", imageSrc: "https://img.b2bpic.net/free-photo/green-meadow-meanders-into-wheat-field-horizon-generated-by-ai_188544-36101.jpg" },
-  { title: "Bt Cotton Seed Varieties", readout: "High Yield", imageSrc: "https://img.b2bpic.net/free-photo/sunset-meadow-wildflowers-bloom-dusk-generated-by-ai_188544-24694.jpg" },
-  { title: "Mahyco Hybrid Maize", readout: "10 kg Pack", imageSrc: "https://img.b2bpic.net/free-photo/horizontal-shot-wheat-spike-field-time-sunset-breathtaking-clouds_181624-5561.jpg?_wi=2" },
-  { title: "Watermelon Seed Varieties", readout: "Brix Sweetness", imageSrc: "https://img.b2bpic.net/free-photo/close-up-watemelon-s-slice-stones_171337-12424.jpg" },
-  { title: "Khargone Sharbati Wheat", readout: "98% Germination", imageSrc: "https://img.b2bpic.net/free-photo/stunning-nature-landscape_23-2151922448.jpg" },
+  { title: "Syngenta Wheat Seeds", readout: "₹1500 (25% OFF)", imageSrc: "https://img.b2bpic.net/free-photo/white-plate-grains-wheat-marble-space_114579-76373.jpg" },
+  { title: "Agrawal Biotech Dhanras Wheat", readout: "₹2000 (20% OFF)", imageSrc: "https://img.b2bpic.net/free-photo/sunset-meadow-wildflowers-bloom-dusk-generated-by-ai_188544-24694.jpg" },
+  { title: "Advanta Chilli Mirchi Seeds", readout: "₹2000 (20% OFF)", imageSrc: "https://img.b2bpic.net/free-photo/red-chili-pepper-sliced-with-garlic-pepper-ceramic-bowl-dried-red-chili-pepper-top-view_176474-679.jpg" },
+  { title: "Rashi & Nuziveedu Bt Cotton", readout: "₹930 (38% OFF)", imageSrc: "https://img.b2bpic.net/free-photo/closeup-cotton-flowers-its-branch-isolated-pink-wall_181624-38079.jpg" },
+  { title: "Star Seeds & Ankur Soybean", readout: "₹700 (30% OFF)", imageSrc: "https://img.b2bpic.net/free-photo/stunning-nature-landscape_23-2151922448.jpg" },
 ];
 
 const GalleryFieldRail = ({

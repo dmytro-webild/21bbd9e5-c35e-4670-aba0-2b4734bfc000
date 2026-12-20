@@ -151,7 +151,7 @@ export default function AccountPage() {
                       </div>
                       <div className="text-right">
                         <p className="text-xl font-bold font-mono text-card-foreground">
-                          ₹{order.amount.toLocaleString("en-IN")}
+                          ₹{order.amount}
                         </p>
                         <button
                           type="button"

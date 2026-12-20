@@ -2,11 +2,15 @@ import { useState } from "react";
 import { useCart } from "@/utils/cartContext";
 import CornerTicks from "@/components/kit/CornerTicks";
 
-type Product = {
+export type Product = {
   id: string;
   name: string;
   category: "Soybean" | "Cotton" | "Maize" | "Watermelon" | "Wheat" | "Paddy" | "Chilli";
   price: number;
+  mrp: number;
+  discount: string;
+  productId?: string;
+  sku?: string;
   period: string;
   description: string;
   germination: string;
@@ -17,100 +21,177 @@ type Product = {
 
 const PRODUCTS: Product[] = [
   {
-    id: "agrawal-biotech-soybean",
-    name: "Agrawal Biotech Certified Soybean Seeds",
-    category: "Soybean",
-    price: 3500,
-    period: "30 kg Bag",
-    description: "High-yield, disease-resistant soybean seeds optimized for Madhya Pradesh black cotton soil.",
-    germination: "High Germination",
-    rating: 4.9,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png?_wi=2",
+    id: "syngenta-wheat-20kg",
+    name: "Syngenta Wheat Seeds (20 kg)",
+    category: "Wheat",
+    price: 1500,
+    mrp: 2000,
+    discount: "25% OFF",
+    productId: "ID 133",
+    period: "20 kg Bag",
+    description: "Certified Syngenta high-yield golden wheat seeds with 98%+ germination rate, ideal for Khargone wheat farming.",
+    germination: "98% Germination",
+    rating: 5.0,
+    imageSrc: "photo://syngenta golden wheat seeds bag harvest",
     isPopular: true
   },
   {
-    id: "eagle-soybean-seeds",
-    name: "Eagle Super Seed Soybean",
+    id: "agrawal-dhanras-wheat-40kg",
+    name: "Agrawal Biotech Dhanras Wheat (40 kg)",
+    category: "Wheat",
+    price: 2000,
+    mrp: 2500,
+    discount: "20% OFF",
+    period: "40 kg Bag",
+    description: "Premium Dhanras wheat variety with superior grain luster, high tillering capacity, and excellent chapati quality.",
+    germination: "98% Germination",
+    rating: 4.9,
+    imageSrc: "photo://agrawal biotech dhanras wheat seeds bag golden wheat",
+    isPopular: true
+  },
+  {
+    id: "advanta-mirchi-seeds",
+    name: "Advanta Chilli (Mirchi) Seeds",
+    category: "Chilli",
+    price: 2000,
+    mrp: 2500,
+    discount: "20% OFF",
+    productId: "ID 51",
+    sku: "JBB-ADV-MIR-001",
+    period: "100 g Pack",
+    description: "High-pungency dark red chilli hybrid with heavy flushing, strong foliage protection, and high market value.",
+    germination: "High Germination",
+    rating: 4.9,
+    imageSrc: "photo://advanta red chilli seeds packet fresh red chilli peppers",
+    isPopular: true
+  },
+  {
+    id: "star-seeds-soybean",
+    name: "Star Seeds Certified Soybean",
     category: "Soybean",
-    price: 3600,
+    price: 700,
+    mrp: 1000,
+    discount: "30% OFF",
     period: "30 kg Bag",
-    description: "Early maturing variety with dense podding and maximum grain weight per plant.",
+    description: "High-yielding Star Seeds soybean variety optimized for MP black cotton soil and local climate conditions.",
+    germination: "High Germination",
+    rating: 4.9,
+    imageSrc: "photo://star seeds soybean seed pack agriculture",
+    isPopular: true
+  },
+  {
+    id: "ankur-soybean-seeds",
+    name: "Ankur Certified Soybean Seeds",
+    category: "Soybean",
+    price: 700,
+    mrp: 1000,
+    discount: "30% OFF",
+    period: "30 kg Bag",
+    description: "Early-maturing soybean variety with dense podding and maximum grain weight per plant.",
     germination: "High Germination",
     rating: 4.8,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png?_wi=3"
+    imageSrc: "photo://ankur certified soybean seed packet green soybean"
   },
   {
-    id: "nuziveedu-ankur-cotton",
-    name: "Nuziveedu & Ankur Bt Cotton Hybrid",
-    category: "Cotton",
-    price: 860,
-    period: "Packet",
-    description: "Bollgard II Bt Cotton variety with long staple fiber and high pink bollworm tolerance.",
-    germination: "High Germination",
-    rating: 5.0,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299381-qmk87ogk.png?_wi=2",
-    isPopular: true
-  },
-  {
-    id: "mahyco-star-maize",
-    name: "Mahyco & Star Hybrid Maize",
-    category: "Maize",
-    price: 1850,
-    period: "10 kg Pack",
-    description: "Drought resilient yellow hybrid corn seeds with tight husk cover and high kernel count.",
+    id: "mahyco-hybrid-seeds",
+    name: "Mahyco Hybrid Seeds",
+    category: "Soybean",
+    price: 700,
+    mrp: 1000,
+    discount: "30% OFF",
+    period: "30 kg Pack",
+    description: "Drought-resilient hybrid seed variety with high pod count, uniform maturity, and strong disease resistance.",
     germination: "High Germination",
     rating: 4.9,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299383-ae28ta26.png?_wi=2",
+    imageSrc: "photo://mahyco hybrid seeds packet agriculture field"
+  },
+  {
+    id: "rashi-bt-cotton",
+    name: "Rashi Bt Cotton Seeds",
+    category: "Cotton",
+    price: 930,
+    mrp: 1500,
+    discount: "38% OFF",
+    productId: "ID 62",
+    period: "Seed Packet",
+    description: "Bollgard II Bt Cotton with long staple fiber, high pink bollworm resistance, and heavy yield potential.",
+    germination: "High Germination",
+    rating: 5.0,
+    imageSrc: "photo://rashi bt cotton seeds packet raw cotton boll",
     isPopular: true
+  },
+  {
+    id: "nuziveedu-bt-cotton",
+    name: "Nuziveedu Bt Cotton Seeds",
+    category: "Cotton",
+    price: 930,
+    mrp: 1500,
+    discount: "38% OFF",
+    productId: "ID 63",
+    period: "Seed Packet",
+    description: "High fiber strength and superior lint output, trusted choice for Madhya Pradesh cotton growers.",
+    germination: "High Germination",
+    rating: 4.9,
+    imageSrc: "photo://nuziveedu cotton seeds bag cotton field"
+  },
+  {
+    id: "ankur-bt-cotton",
+    name: "Ankur Bt Cotton Seeds",
+    category: "Cotton",
+    price: 930,
+    mrp: 1500,
+    discount: "38% OFF",
+    productId: "ID 64",
+    period: "Seed Packet",
+    description: "Heavy flushing Bt cotton hybrid variety engineered for robust growth and maximum boll weight.",
+    germination: "High Germination",
+    rating: 4.8,
+    imageSrc: "photo://ankur bt cotton seeds packet white cotton"
+  },
+  {
+    id: "rashi-hybrid-maize",
+    name: "Rashi Hybrid Maize Seeds",
+    category: "Maize",
+    price: 930,
+    mrp: 1500,
+    discount: "38% OFF",
+    productId: "ID 65",
+    period: "Seed Pack",
+    description: "Yellow corn hybrid with dense kernel fill, tight husk cover, and high grain density.",
+    germination: "High Germination",
+    rating: 4.9,
+    imageSrc: "photo://rashi hybrid maize yellow corn harvest"
+  },
+  {
+    id: "nuziveedu-hybrid-maize",
+    name: "Nuziveedu Hybrid Maize Seeds",
+    category: "Maize",
+    price: 930,
+    mrp: 1500,
+    discount: "38% OFF",
+    productId: "ID 66",
+    period: "Seed Pack",
+    description: "Drought-resilient yellow maize hybrid variety engineered for maximum cob length and high yield per acre.",
+    germination: "High Germination",
+    rating: 4.8,
+    imageSrc: "photo://nuziveedu hybrid maize corn seeds harvest"
   },
   {
     id: "shna-watermelon-seeds",
-    name: "SHNA Icebox Watermelon Hybrid",
+    name: "SHNA Hybrid Watermelon Seeds",
     category: "Watermelon",
-    price: 1200,
-    period: "Pack",
-    description: "Deep red flesh, high Brix sweetness, uniform oval fruits with excellent transport durability.",
+    price: 0,
+    mrp: 0,
+    discount: "",
+    period: "Seed Pack",
+    description: "Icebox watermelon hybrid with deep red sweet flesh, high Brix sweetness, and uniform fruits.",
     germination: "High Germination",
     rating: 4.9,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299385-ba1iuoe8.png?_wi=2"
-  },
-  {
-    id: "syngenta-shriram-wheat",
-    name: "Syngenta Shriram Sharbati Wheat",
-    category: "Wheat",
-    price: 2400,
-    period: "40 kg Bag",
-    description: "Premium Khargone Sharbati golden wheat seed variety known for superior grain shine & chapati quality.",
-    germination: "High Germination",
-    rating: 5.0,
-    imageSrc: "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg?_wi=2",
-    isPopular: true
-  },
-  {
-    id: "pioneer-hybrid-paddy",
-    name: "Pioneer Hybrid Basmati Paddy Seeds",
-    category: "Paddy",
-    price: 1950,
-    period: "10 kg Bag",
-    description: "Long grain aromatic paddy seeds with high tillering and blast resistance.",
-    germination: "High Germination",
-    rating: 4.7,
-    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg?_wi=2"
-  },
-  {
-    id: "namdhari-red-chilli",
-    name: "Namdhari Super Red Hot Chilli Seeds",
-    category: "Chilli",
-    price: 1450,
-    period: "100 g Pack",
-    description: "High pungency red chilli seeds with heavy flushing and strong foliage protection.",
-    germination: "High Germination",
-    rating: 4.8,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299386-tdlrvz73.png"
+    imageSrc: "photo://watermelon seeds packet ripe fresh watermelon slice"
   }
 ];
 
-const CATEGORIES = ["All", "Soybean", "Cotton", "Maize", "Watermelon", "Wheat", "Paddy", "Chilli"] as const;
+const CATEGORIES = ["All", "Wheat", "Soybean", "Cotton", "Maize", "Chilli", "Watermelon"] as const;
 
 export default function ShopPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -121,7 +202,11 @@ export default function ShopPage() {
 
   const filteredProducts = PRODUCTS.filter((p) => {
     const matchesCat = selectedCategory === "All" || p.category === selectedCategory;
-    const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch =
+      p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (p.productId && p.productId.toLowerCase().includes(searchQuery.toLowerCase())) ||
+      (p.sku && p.sku.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesCat && matchesSearch;
   }).sort((a, b) => {
     if (sortBy === "price-low") return a.price - b.price;
@@ -168,7 +253,7 @@ export default function ShopPage() {
                 Certified High-Yield Seed Catalogue
               </h1>
               <p className="text-[length:var(--text-body)] text-deep-foreground/80 leading-relaxed font-sans max-w-2xl">
-                Direct-from-brand seeds with guaranteed germination rate. Tested for Madhya Pradesh black cotton soil and climate conditions.
+                Official seed varieties from Syngenta, Agrawal Biotech, Advanta, Rashi, Nuziveedu, Star Seeds, Ankur & Mahyco with guaranteed high germination rates.
               </p>
             </div>
           </div>
@@ -181,7 +266,7 @@ export default function ShopPage() {
             <div className="relative w-full md:w-96">
               <input
                 type="text"
-                placeholder="Search seed varieties, brands..."
+                placeholder="Search Wheat, Chilli, Cotton, Maize, SKU..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full h-11 rounded-[var(--radius)] bg-card border border-border px-4 pl-11 text-sm text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
@@ -225,47 +310,45 @@ export default function ShopPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProducts.map((product) => {
             const currentQty = addedQuantities[product.id] || 1;
+
             return (
               <div key={product.id} className="relative group flex">
                 <CornerTicks show className="-m-2" />
                 <div className="kit-card flex flex-col w-full overflow-hidden border border-border shadow-sm transition-all duration-300 hover:border-accent hover:shadow-md">
                   {/* Badges */}
-                  <div className="absolute top-4 left-4 z-10 flex gap-2">
+                  <div className="absolute top-4 left-4 z-10 flex flex-wrap gap-2 max-w-[85%]">
                     {product.isPopular && (
                       <span className="rounded-[calc(var(--radius)*0.5)] bg-secondary px-2.5 py-1 font-mono text-[11px] uppercase font-bold text-secondary-foreground shadow-sm">
-                        ★ Top Seller
+                        ★ Popular
                       </span>
                     )}
-                    <span className="rounded-[calc(var(--radius)*0.5)] bg-accent px-2.5 py-1 font-mono text-[11px] uppercase font-semibold text-accent-foreground shadow-sm">
-                      {product.germination}
+                    <span className="rounded-[calc(var(--radius)*0.5)] bg-emerald-600 text-white px-2.5 py-1 font-mono text-[11px] uppercase font-bold shadow-sm">
+                      {product.discount}
                     </span>
+                    {product.productId && (
+                      <span className="rounded-[calc(var(--radius)*0.5)] bg-card/90 border border-border text-foreground px-2 py-0.5 font-mono text-[10px] uppercase">
+                        {product.productId}
+                      </span>
+                    )}
                   </div>
 
                   {/* Product Image */}
                   <div className="relative h-64 w-full overflow-hidden bg-muted">
-                    {product.imageSrc.includes("uploaded-") ? (
-                      <img
-                        src={product.imageSrc}
-                        alt={product.name}
-                        className="h-[125%] w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-105"
-                        style={{ transform: "translateY(-12%) scale(1.15)", transformOrigin: "bottom center" }}
-                      />
-                    ) : (
-                      <img
-                        src={product.imageSrc}
-                        alt={product.name}
-                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                      />
-                    )}
+                    <img
+                      src={product.imageSrc}
+                      alt={product.name}
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                   </div>
 
                   {/* Content */}
                   <div className="flex flex-1 flex-col justify-between p-6 space-y-4">
                     <div className="space-y-2">
-                      <span className="font-mono text-[length:var(--text-label)] uppercase text-accent-foreground">
-                        {product.category} • {product.period}
-                      </span>
+                      <div className="flex items-center justify-between text-[length:var(--text-label)] font-mono uppercase text-accent-foreground">
+                        <span>{product.category} • {product.period}</span>
+                        {product.sku && <span className="text-muted-foreground text-[10px]">{product.sku}</span>}
+                      </div>
                       <h3 className="text-[length:var(--text-h3)] leading-[var(--heading-leading)] text-card-foreground group-hover:text-primary transition-colors">
                         {product.name}
                       </h3>
@@ -277,11 +360,28 @@ export default function ShopPage() {
                     {/* Price & Cart Actions */}
                     <div className="pt-4 border-t border-border space-y-4">
                       <div className="flex items-baseline justify-between">
-                        <div>
-                          <span className="text-2xl font-bold font-mono tracking-tight text-card-foreground">
-                            ₹{product.price.toLocaleString("en-IN")}
-                          </span>
-                          <span className="text-xs text-muted-foreground ml-1 font-mono">/ {product.period}</span>
+                        <div className="space-y-0.5">
+                          {product.price > 0 ? (
+                            <div className="flex items-baseline gap-2">
+                              <span className="text-2xl font-bold font-mono tracking-tight text-card-foreground">
+                                ₹{product.price}
+                              </span>
+                              {product.mrp > 0 && (
+                                <span className="text-sm font-mono line-through text-muted-foreground">
+                                  ₹{product.mrp}
+                                </span>
+                              )}
+                            </div>
+                          ) : (
+                            <span className="text-lg font-bold font-mono tracking-tight text-card-foreground">
+                              Price on Request
+                            </span>
+                          )}
+                          {product.discount && (
+                            <p className="text-[11px] font-mono text-emerald-600 font-semibold">
+                              {product.discount}
+                            </p>
+                          )}
                         </div>
                         <span className="rounded-[calc(var(--radius)*0.5)] bg-accent/20 px-2.5 py-1 font-mono text-[11px] uppercase font-semibold text-accent-foreground">
                           In Stock
@@ -337,7 +437,7 @@ export default function ShopPage() {
             <div className="space-y-2 max-w-2xl">
               <h4 className="text-[length:var(--text-h3)] text-secondary">Need Agronomist Advice for Your Khargone Plot?</h4>
               <p className="text-[length:var(--text-small)] text-deep-foreground/80">
-                Speak directly with Jain Beej Bhandar crop experts to calculate optimal seed rate per acre based on soil type and water availability.
+                Speak directly with Jain Beej Bhandar seed experts to calculate optimal seed rate per acre based on soil type and crop variety.
               </p>
             </div>
             <a

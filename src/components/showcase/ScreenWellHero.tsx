@@ -23,14 +23,14 @@ type ScreenWellHeroProps = {
 };
 
 const DEFAULT_SCREENS = [
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299381-qmk87ogk.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299383-ae28ta26.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299385-ba1iuoe8.png",
-  "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299386-tdlrvz73.png",
-  "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg",
-  "https://img.b2bpic.net/free-photo/fluffy-cotton-plant-with-buds_23-2151104691.jpg",
-  "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg",
+  "https://img.b2bpic.net/free-photo/wheat-grains-bowl-wheat-popcorn-bowl-wheat-seed-rustic_114579-1320.jpg",
+  "https://img.b2bpic.net/free-photo/farmer-holding-crops-field_342744-574.jpg",
+  "https://img.b2bpic.net/free-photo/top-view-circle-red-hot-peppers-pay-leaves-black-surface_140725-90894.jpg",
+  "https://img.b2bpic.net/free-photo/variety-legumes-assorted-glass-bowls-pile-straw-marble-background_114579-23642.jpg",
+  "https://img.b2bpic.net/free-photo/composition-pretty-mother-s-day-elements_23-2148888542.jpg",
+  "https://img.b2bpic.net/free-photo/horizontal-shot-wheat-spike-field-time-sunset-breathtaking-clouds_181624-5561.jpg?_wi=1",
+  "https://img.b2bpic.net/free-photo/side-view-corn-seeds-cut-corn-cutting-board-wooden-table_141793-10875.jpg",
+  "https://img.b2bpic.net/free-photo/pieces-red-watermelon-green-background_23-2148134898.jpg",
 ];
 
 const RADIUS = 5;
