@@ -105,7 +105,7 @@ const NavbarHudBar = ({
           </a>
 
           {navItems.length > 0 && (
-            <ul className="hidden min-w-0 items-center gap-[clamp(1.25rem,2.4vw,2.5rem)] min-[94.5rem]:flex">
+            <ul className="hidden min-w-0 items-center gap-[clamp(1rem,1.8vw,2rem)] lg:flex">
               {navItems.map((item, i) => (
                 <li key={`${i}-${item.href}`}>
                   <a href={item.href} className="whitespace-nowrap text-[length:var(--text-small)] leading-none text-[color-mix(in_srgb,var(--deep-foreground)_80%,transparent)] transition-colors duration-300 hover:text-deep-foreground">
@@ -140,7 +140,7 @@ const NavbarHudBar = ({
             </a>
 
             {primaryButton && (
-              <a href={primaryButton.href} className="btn-secondary hidden gap-[0.75rem] pr-[0.625rem] min-[94.5rem]:inline-flex">
+              <a href={primaryButton.href} className="btn-secondary hidden gap-[0.75rem] pr-[0.625rem] lg:inline-flex">
                 <p className="btn-label">{primaryButton.text}</p>
                 <Chevron />
               </a>
@@ -151,7 +151,7 @@ const NavbarHudBar = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((value) => !value)}
-              className="flex size-[2.625rem] flex-col items-center justify-center gap-[0.3rem] rounded-[var(--radius)] border border-[color-mix(in_srgb,var(--deep-foreground)_22%,transparent)] min-[94.5rem]:hidden"
+              className="flex size-[2.625rem] flex-col items-center justify-center gap-[0.3rem] rounded-[var(--radius)] border border-[color-mix(in_srgb,var(--deep-foreground)_22%,transparent)] lg:hidden"
             >
               <div aria-hidden="true" className={`h-px w-[1rem] bg-current transition-transform duration-[var(--dur-fast)] ${open ? "translate-y-[calc(0.15rem+0.5px)] rotate-45" : ""}`} />
               <div aria-hidden="true" className={`h-px w-[1rem] bg-current transition-transform duration-[var(--dur-fast)] ${open ? "-translate-y-[calc(0.15rem+0.5px)] -rotate-45" : ""}`} />

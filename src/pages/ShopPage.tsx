@@ -243,12 +243,21 @@ export default function ShopPage() {
 
                   {/* Product Image */}
                   <div className="relative h-64 w-full overflow-hidden bg-muted">
-                    <img
-                      src={product.imageSrc}
-                      alt={product.name}
-                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                    {product.imageSrc.includes("uploaded-") ? (
+                      <img
+                        src={product.imageSrc}
+                        alt={product.name}
+                        className="h-[125%] w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-105"
+                        style={{ transform: "translateY(-12%) scale(1.15)", transformOrigin: "bottom center" }}
+                      />
+                    ) : (
+                      <img
+                        src={product.imageSrc}
+                        alt={product.name}
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                   </div>
 
                   {/* Content */}

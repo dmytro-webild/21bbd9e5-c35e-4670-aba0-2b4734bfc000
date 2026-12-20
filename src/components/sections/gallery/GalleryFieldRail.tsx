@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { animate, motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -20,25 +20,23 @@ type GalleryFieldRailProps = {
   tag?: string;
   title?: string;
   items?: FieldItem[];
+  ariaLabel?: string;
   className?: string;
 };
 
-const photo = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
-
 const defaultItems: FieldItem[] = [
-  { title: "Sunlight in an old forest", readout: "Plot 12", imageSrc: photo(167698) },
-  { title: "Drone over a field", readout: "0.57 ppm CH4", imageSrc: photo(2100075) },
-  { title: "Oak canopy at dawn", readout: "-8.3 tCO2e", imageSrc: photo(1632790) },
-  { title: "Seedling on the forest floor", readout: "24 sites", imageSrc: photo(2091409) },
-  { title: "Lake shore after rain", readout: "412.6 ppm CO2", imageSrc: photo(1450082) },
-  { title: "Seedling in dark soil", readout: "3.1% SOC", imageSrc: photo(1002703) },
+  { title: "Agrawal Biotech Soybean", readout: "30 kg Bag", imageSrc: "https://img.b2bpic.net/free-photo/green-meadow-meanders-into-wheat-field-horizon-generated-by-ai_188544-36101.jpg" },
+  { title: "Bt Cotton Seed Varieties", readout: "High Yield", imageSrc: "https://img.b2bpic.net/free-photo/sunset-meadow-wildflowers-bloom-dusk-generated-by-ai_188544-24694.jpg" },
+  { title: "Mahyco Hybrid Maize", readout: "10 kg Pack", imageSrc: "https://img.b2bpic.net/free-photo/horizontal-shot-wheat-spike-field-time-sunset-breathtaking-clouds_181624-5561.jpg" },
+  { title: "Watermelon Seed Varieties", readout: "Brix Sweetness", imageSrc: "https://img.b2bpic.net/free-photo/close-up-watemelon-s-slice-stones_171337-12424.jpg" },
+  { title: "Khargone Sharbati Wheat", readout: "98% Germination", imageSrc: "https://img.b2bpic.net/free-photo/stunning-nature-landscape_23-2151922448.jpg" },
 ];
 
 const SHAPES = [
-  "h-[min(50svh,30rem)] aspect-[3/4] -translate-y-[4svh]",
-  "h-[min(38svh,23rem)] aspect-square translate-y-[6svh]",
-  "h-[min(34svh,20rem)] aspect-[3/2] -translate-y-[2svh]",
-  "h-[min(44svh,26rem)] aspect-[4/5] translate-y-[3svh]",
+  "h-[min(44svh,25rem)] w-[18rem] sm:w-[22rem] aspect-[3/4]",
+  "h-[min(44svh,25rem)] w-[18rem] sm:w-[22rem] aspect-[3/4]",
+  "h-[min(44svh,25rem)] w-[18rem] sm:w-[22rem] aspect-[3/4]",
+  "h-[min(44svh,25rem)] w-[18rem] sm:w-[22rem] aspect-[3/4]",
 ];
 
 const Readout = ({ text, play, delay }: { text: string; play: boolean; delay: number }) => {
@@ -74,26 +72,48 @@ const FieldTile = ({ item, index }: { item: FieldItem; index: number }) => {
   const kit = useKitMotion();
   const inView = useInView(ref, { once: true, amount: 0.3 });
   const on = Boolean(reduce) || inView;
+  const isUploadedScreenshot = item.imageSrc.includes("uploaded-");
 
   return (
-    <div ref={ref} className={cn("relative", SHAPES[index % SHAPES.length])}>
-      <div aria-hidden="true" className="absolute -inset-2.5">
-        <CornerTicks show={on} />
-      </div>
-      <div className="relative h-full w-full overflow-hidden rounded-[var(--radius-image)]">
+    <div ref={ref} className={cn("relative shrink-0 my-4", SHAPES[index % SHAPES.length])}>
+      <CornerTicks show={on} delay={index * 0.08} className="-m-[0.625rem]" />
+      <div className="kit-card relative h-full w-full overflow-hidden rounded-[var(--radius-card)] border border-border/60 shadow-md group">
         <motion.div
           initial={reduce ? false : { scale: 1.06 }}
           animate={on ? { scale: 1 } : undefined}
-          transition={{ duration: kit.slow, ease: kit.ease, delay: 0.35 }}
-          className="absolute inset-0"
+          transition={{ duration: kit.slow, ease: kit.ease, delay: 0.25 }}
+          className="absolute inset-0 overflow-hidden"
         >
-          <ImageScrollParallax imageSrc={item.imageSrc} imageAlt={item.imageAlt ?? item.title ?? ""} strength={0.1} className="aspect-auto h-full rounded-none" />
+          {isUploadedScreenshot ? (
+            <div className="relative h-full w-full overflow-hidden bg-muted">
+              <img
+                src={item.imageSrc}
+                alt={item.imageAlt ?? item.title ?? ""}
+                className="h-[125%] w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-105"
+                style={{ transform: "translateY(-12%) scale(1.15)", transformOrigin: "bottom center" }}
+              />
+            </div>
+          ) : (
+            <ImageScrollParallax imageSrc={item.imageSrc} imageAlt={item.imageAlt ?? item.title ?? ""} strength={0.1} className="aspect-auto h-full rounded-none" />
+          )}
         </motion.div>
-        {item.readout && (
-          <div className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-[var(--radius)] bg-accent px-1.5 py-1">
-            <Readout text={item.readout} play={on && !reduce} delay={0.5} />
-          </div>
-        )}
+
+        {/* Gradient backdrop overlay for text clarity */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+
+        {/* Card Title & Tag Badges */}
+        <div className="absolute inset-x-0 bottom-0 p-5 space-y-2 z-10">
+          {item.title && (
+            <h3 className="font-heading text-white text-base sm:text-lg font-medium leading-snug drop-shadow-sm">
+              {item.title}
+            </h3>
+          )}
+          {item.readout && (
+            <div className="inline-block rounded-[calc(var(--radius)*0.5)] bg-accent px-[0.375rem] py-[0.25rem] shadow-sm">
+              <Readout text={item.readout} play={on && !reduce} delay={0.4} />
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -103,46 +123,60 @@ const GalleryFieldRail = ({
   tag = "In the field",
   title = "The Ground Truth Behind Every Number",
   items = defaultItems,
+  ariaLabel,
   className,
 }: GalleryFieldRailProps) => {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() ?? false;
   const kit = useKitMotion();
-  const words = title.split(/\s+/).filter(Boolean);
+  const words = title ? title.split(/\s+/).filter(Boolean) : [];
 
   const header = (
-    <motion.div initial={reduce ? "show" : "hide"} whileInView="show" viewport={{ once: true }} className="flex flex-col items-start gap-5">
+    <div className="flex flex-col gap-[1.25rem]">
       {tag && (
-        <motion.div
-          variants={{ hide: { clipPath: "inset(0 100% 0 0)" }, show: { clipPath: "inset(0 0% 0 0)" } }}
+        <motion.p
+          initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
+          whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+          viewport={{ once: true }}
           transition={{ duration: 0.4, ease: kit.ease }}
-          className="rounded-[var(--radius)] bg-accent px-1.5 py-1"
+          className="w-fit whitespace-nowrap rounded-[calc(var(--radius)*0.5)] bg-accent px-[0.375rem] py-[0.25rem] font-mono text-[length:var(--text-label)] uppercase leading-none text-accent-foreground"
         >
-          <p className="whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-none text-accent-foreground">{tag}</p>
-        </motion.div>
+          {tag}
+        </motion.p>
       )}
-      <h2 className="max-w-[13em] text-[length:var(--text-h1)] [overflow-wrap:anywhere]">
-        <p className="sr-only">{title}</p>
-        <div aria-hidden="true">
-          {words.map((word, index) => (
-            <div key={index} className="-mb-[0.15em] mr-[0.24em] inline-flex overflow-hidden pb-[0.15em] last:mr-0">
-              <motion.div variants={{ hide: { y: "110%" }, show: { y: "0%" } }} transition={{ duration: kit.slow, ease: kit.ease, delay: 0.2 + index * 0.03 }}>
-                {word}
-              </motion.div>
-            </div>
-          ))}
-        </div>
-      </h2>
-    </motion.div>
+      {title && (
+        <h2 className="max-w-[14em] text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
+          <div className="sr-only">{title}</div>
+          <div aria-hidden="true" className="contents">
+            {words.map((word, i) => (
+              <Fragment key={i}>
+                <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
+                  <motion.div
+                    initial={reduce ? false : { y: "110%" }}
+                    whileInView={{ y: "0%" }}
+                    viewport={{ once: true }}
+                    transition={{ duration: kit.base, ease: kit.ease, delay: 0.3 + i * 0.03 }}
+                    className="inline-block"
+                  >
+                    {word}
+                  </motion.div>
+                </div>
+                {i < words.length - 1 && " "}
+              </Fragment>
+            ))}
+          </div>
+        </h2>
+      )}
+    </div>
   );
 
   return (
-    <section aria-label={title || "In the field"} data-scene className={cn("relative overflow-x-clip bg-background pb-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? title ?? tag ?? "Gallery"} data-scene className={cn("relative overflow-x-clip bg-background py-[var(--section-space)] text-foreground", className)}>
       <HorizontalScrollSection
         compact
         progress={false}
         header={header}
         headerClassName="w-[var(--container)] max-w-none px-0"
-        trackClassName="items-center gap-[clamp(1.5rem,3vw,3rem)] px-[calc((100vw-var(--container))/2+0.75rem)] py-[6svh]"
+        trackClassName="items-center gap-[clamp(1.5rem,3vw,3rem)] px-[calc((100vw-var(--container))/2+0.75rem)] py-[4svh]"
       >
         {items.map((item, index) => (
           <FieldTile key={index} item={item} index={index} />
@@ -153,3 +187,4 @@ const GalleryFieldRail = ({
 };
 
 export default GalleryFieldRail;
+

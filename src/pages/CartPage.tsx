@@ -69,11 +69,22 @@ export default function CartPage() {
                   <CornerTicks show className="-m-2" />
                   <div className="kit-card w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-[var(--radius-card)] p-5 border border-border shadow-sm">
                     <div className="flex items-center gap-4">
-                      <img
-                        src={item.imageSrc}
-                        alt={item.name}
-                        className="size-20 rounded-[var(--radius)] object-cover border border-border shrink-0 bg-muted"
-                      />
+                      <div className="relative size-20 rounded-[var(--radius)] overflow-hidden border border-border shrink-0 bg-muted">
+                        {item.imageSrc.includes("uploaded-") ? (
+                          <img
+                            src={item.imageSrc}
+                            alt={item.name}
+                            className="h-[130%] w-full object-cover object-bottom"
+                            style={{ transform: "translateY(-12%) scale(1.15)", transformOrigin: "bottom center" }}
+                          />
+                        ) : (
+                          <img
+                            src={item.imageSrc}
+                            alt={item.name}
+                            className="size-full object-cover"
+                          />
+                        )}
+                      </div>
                       <div className="space-y-1">
                         <span className="font-mono text-[length:var(--text-label)] uppercase text-accent-foreground">
                           {item.category} • {item.period}
