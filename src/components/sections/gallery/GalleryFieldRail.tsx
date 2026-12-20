@@ -25,11 +25,11 @@ type GalleryFieldRailProps = {
 };
 
 const defaultItems: FieldItem[] = [
-  { title: "Agrawal Biotech Soybean", readout: "30 kg Bag", imageSrc: "photo://green soybean crop field in sun" },
-  { title: "Bt Cotton Seed Varieties", readout: "High Yield", imageSrc: "photo://fluffy white cotton plant field" },
-  { title: "Mahyco Hybrid Maize", readout: "10 kg Pack", imageSrc: "photo://golden corn maize field harvest" },
-  { title: "Watermelon Seed Varieties", readout: "Brix Sweetness", imageSrc: "photo://ripe watermelon on green vine" },
-  { title: "Khargone Sharbati Wheat", readout: "98% Germination", imageSrc: "photo://golden wheat harvest field" },
+  { title: "Agrawal Biotech Soybean", readout: "30 kg Bag", imageSrc: "https://img.b2bpic.net/free-photo/green-meadow-meanders-into-wheat-field-horizon-generated-by-ai_188544-36101.jpg" },
+  { title: "Bt Cotton Seed Varieties", readout: "High Yield", imageSrc: "https://img.b2bpic.net/free-photo/sunset-meadow-wildflowers-bloom-dusk-generated-by-ai_188544-24694.jpg" },
+  { title: "Mahyco Hybrid Maize", readout: "10 kg Pack", imageSrc: "https://img.b2bpic.net/free-photo/horizontal-shot-wheat-spike-field-time-sunset-breathtaking-clouds_181624-5561.jpg" },
+  { title: "Watermelon Seed Varieties", readout: "Brix Sweetness", imageSrc: "https://img.b2bpic.net/free-photo/close-up-watemelon-s-slice-stones_171337-12424.jpg" },
+  { title: "Khargone Sharbati Wheat", readout: "98% Germination", imageSrc: "https://img.b2bpic.net/free-photo/stunning-nature-landscape_23-2151922448.jpg" },
 ];
 
 const SHAPES = [
