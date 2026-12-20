@@ -238,6 +238,10 @@ export default function ScreenWellHero({
       } else {
         t = textureLoader.load(src);
       }
+      if (src.includes("uploaded-")) {
+        t.offset.set(0, -0.12);
+        t.repeat.set(1, 1.15);
+      }
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = renderer.capabilities.getMaxAnisotropy();
       return t;
