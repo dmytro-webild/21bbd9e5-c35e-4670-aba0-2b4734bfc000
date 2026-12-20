@@ -25,7 +25,7 @@ const PRODUCTS: Product[] = [
     description: "High-yield, disease-resistant soybean seeds optimized for Madhya Pradesh black cotton soil.",
     germination: "High Germination",
     rating: 4.9,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png?_wi=2",
     isPopular: true
   },
   {
@@ -37,7 +37,7 @@ const PRODUCTS: Product[] = [
     description: "Early maturing variety with dense podding and maximum grain weight per plant.",
     germination: "High Germination",
     rating: 4.8,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png"
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299379-ukykde13.png?_wi=3"
   },
   {
     id: "nuziveedu-ankur-cotton",
@@ -48,7 +48,7 @@ const PRODUCTS: Product[] = [
     description: "Bollgard II Bt Cotton variety with long staple fiber and high pink bollworm tolerance.",
     germination: "High Germination",
     rating: 5.0,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299381-qmk87ogk.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299381-qmk87ogk.png?_wi=2",
     isPopular: true
   },
   {
@@ -60,7 +60,7 @@ const PRODUCTS: Product[] = [
     description: "Drought resilient yellow hybrid corn seeds with tight husk cover and high kernel count.",
     germination: "High Germination",
     rating: 4.9,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299383-ae28ta26.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299383-ae28ta26.png?_wi=2",
     isPopular: true
   },
   {
@@ -72,7 +72,7 @@ const PRODUCTS: Product[] = [
     description: "Deep red flesh, high Brix sweetness, uniform oval fruits with excellent transport durability.",
     germination: "High Germination",
     rating: 4.9,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299385-ba1iuoe8.png"
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797659299385-ba1iuoe8.png?_wi=2"
   },
   {
     id: "syngenta-shriram-wheat",
@@ -83,7 +83,7 @@ const PRODUCTS: Product[] = [
     description: "Premium Khargone Sharbati golden wheat seed variety known for superior grain shine & chapati quality.",
     germination: "High Germination",
     rating: 5.0,
-    imageSrc: "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/corn-grains-clay-plate-dark-wooden-table-top-view_176474-5893.jpg?_wi=2",
     isPopular: true
   },
   {
@@ -95,7 +95,7 @@ const PRODUCTS: Product[] = [
     description: "Long grain aromatic paddy seeds with high tillering and blast resistance.",
     germination: "High Germination",
     rating: 4.7,
-    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg"
+    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg?_wi=2"
   },
   {
     id: "namdhari-red-chilli",
