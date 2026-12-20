@@ -74,7 +74,7 @@ const TeamTickCoverflow = ({ tag = "Our team", title = "Field Scientists, Engine
     imageAlt: item.imageAlt ?? item.name,
     caption: (
       <div className="pointer-events-none absolute inset-0">
-        <div className={cn("absolute inset-x-0 bottom-0 flex flex-col gap-[0.375rem] bg-gradient-to-t from-black/70 to-transparent px-[clamp(1rem,2vw,2rem)] pb-[clamp(1rem,2vw,1.75rem)] pt-[4rem] text-white", i === shown ? "pointer-events-auto" : "opacity-0")}>
+        <div className={cn("absolute inset-x-0 bottom-0 flex flex-col gap-[0.375rem] bg-gradient-to-t from-black/85 via-black/50 to-transparent px-[clamp(1rem,2vw,2rem)] pb-[clamp(1rem,2vw,1.75rem)] pt-[4rem] text-white transition-opacity duration-300", i === shown ? "pointer-events-auto opacity-100" : "opacity-0")}>
           <h3 className="text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere]">{item.name}</h3>
           {item.role && <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.3] text-white/80">{item.role}</p>}
         </div>
