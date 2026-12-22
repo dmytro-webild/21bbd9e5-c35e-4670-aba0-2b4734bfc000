@@ -68,44 +68,44 @@ export default function HomePage() {
             {
               title: "Syngenta Wheat Seeds (20 kg)",
               readout: "₹1500 (25% OFF)",
-              imageSrc: "https://img.b2bpic.net/free-photo/barley-grains-out-bowl-marble-surface-with-bread-slices_114579-47865.jpg",
-              imageAlt: "Barley grains out of bowl on marble surface with bread slices"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673100-3mlv3ccf.png",
+              imageAlt: "Syngenta Wheat Seeds 20kg package"
             },
             {
-              title: "Agrawal Biotech Dhanras Wheat",
+              title: "Agrawal Biotech Dhanras Wheat (40 kg)",
               readout: "₹2000 (20% OFF)",
-              imageSrc: "https://img.b2bpic.net/free-photo/tractor-trailer-full-wheat-seeds-field_342744-561.jpg",
-              imageAlt: "Tractor trailer full of wheat seeds in the field"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673102-r3vo3uss.png",
+              imageAlt: "Agrawal Biotech Dhanras Wheat Seeds 40kg package"
+            },
+            {
+              title: "Rashi Bt Cotton Seeds",
+              readout: "₹930 (38% OFF)",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673104-jdt99xhc.png",
+              imageAlt: "Rashi Bt Cotton Seeds High Yield package"
+            },
+            {
+              title: "Nuziveedu Bt Cotton Seeds",
+              readout: "₹930 (38% OFF)",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673106-0qd9lpms.png",
+              imageAlt: "Nuziveedu Cotton Seeds package"
+            },
+            {
+              title: "Ankur Bt Cotton Seeds",
+              readout: "₹930 (38% OFF)",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673108-b7gvwxkc.png",
+              imageAlt: "Ankur Cotton Seeds package"
             },
             {
               title: "Advanta Chilli Mirchi Seeds",
               readout: "₹2000 (20% OFF)",
               imageSrc: "https://img.b2bpic.net/free-photo/front-view-red-green-peppers-hot-peppers-wooden-box-red-white-checkered-tablecloth-notebook-red-pencil-woman-hand-nude-background_140725-139480.jpg",
-              imageAlt: "Front view red and green peppers hot peppers in wooden box red white checkered tablecloth notebook red pencil in woman h"
+              imageAlt: "Advanta Chilli Mirchi seeds packet"
             },
             {
               title: "Star Seeds & Ankur Soybean",
               readout: "₹700 (30% OFF)",
               imageSrc: "https://img.b2bpic.net/free-photo/soy-sauce-soy-bean-wooden-table_1150-13494.jpg",
-              imageAlt: "Soy sauce and soy bean on wooden table."
-            },
-            {
-              title: "Rashi & Nuziveedu Bt Cotton",
-              readout: "₹930 (38% OFF)",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg?_wi=1",
-              imageAlt: "rashi bt cotton seeds packet raw cotton boll"
-            },
-            {
-              title: "Rashi & Nuziveedu Hybrid Maize",
-              readout: "₹930 (38% OFF)",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-yellow-corns-raw-with-green-leaves-white-desk-food-meal-color-corn_140725-25203.jpg",
-              imageAlt: "A top view yellow corns raw with green leaves on white desk, food meal color corn"
-            },
-            {
-              title: "SHNA Hybrid Watermelon",
-              readout: "High Yield Hybrid",
-              imageSrc: "https://img.b2bpic.net/free-photo/tropical-fruits-composition_23-2151603837.jpg",
-              imageAlt: "Tropical fruits composition"
+              imageAlt: "Star Seeds and Ankur Soybean seeds"
             }
           ]}
         />

@@ -10,7 +10,7 @@ const INITIAL_ITEMS: CartItem[] = [
     category: "Wheat",
     price: 1500,
     period: "20 kg Bag",
-    imageSrc: "photo://syngenta golden wheat seeds bag harvest",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673100-3mlv3ccf.png",
     quantity: 1
   }
 ];
