@@ -32,7 +32,7 @@ const PRODUCTS: Product[] = [
     description: "Certified Syngenta high-yield golden wheat seeds with 98%+ germination rate, ideal for Khargone wheat farming.",
     germination: "98% Germination",
     rating: 5.0,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673100-3mlv3ccf.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673100-3mlv3ccf.png?_wi=2",
     isPopular: true
   },
   {
@@ -46,7 +46,7 @@ const PRODUCTS: Product[] = [
     description: "Premium Dhanras wheat variety with superior grain luster, high tillering capacity, and excellent chapati quality.",
     germination: "98% Germination",
     rating: 4.9,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673102-r3vo3uss.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673102-r3vo3uss.png?_wi=2",
     isPopular: true
   },
   {
@@ -117,7 +117,7 @@ const PRODUCTS: Product[] = [
     description: "Bollgard II Bt Cotton with long staple fiber, high pink bollworm resistance, and heavy yield potential.",
     germination: "High Germination",
     rating: 5.0,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673104-jdt99xhc.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673104-jdt99xhc.png?_wi=2",
     isPopular: true
   },
   {
@@ -132,7 +132,7 @@ const PRODUCTS: Product[] = [
     description: "High fiber strength and superior lint output, trusted choice for Madhya Pradesh cotton growers.",
     germination: "High Germination",
     rating: 4.9,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673106-0qd9lpms.png"
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673106-0qd9lpms.png?_wi=2"
   },
   {
     id: "ankur-bt-cotton",
@@ -146,7 +146,7 @@ const PRODUCTS: Product[] = [
     description: "Heavy flushing Bt cotton hybrid variety engineered for robust growth and maximum boll weight.",
     germination: "High Germination",
     rating: 4.8,
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673108-b7gvwxkc.png"
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673108-b7gvwxkc.png?_wi=2"
   },
   {
     id: "rashi-hybrid-maize",
