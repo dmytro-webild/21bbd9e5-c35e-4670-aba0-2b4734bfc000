@@ -204,8 +204,8 @@ const SpatialCardSlider = ({
                     loading={i < total ? "eager" : "lazy"}
                     decoding="async"
                     className={cn(
-                      "pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105",
-                      isUploaded && "object-bottom"
+                      "pointer-events-none absolute inset-0 h-full w-full transition-transform duration-500 group-hover:scale-105",
+                      isUploaded ? "object-contain p-2 drop-shadow-md" : "object-cover"
                     )}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />

@@ -32,7 +32,7 @@ const PRODUCTS: Product[] = [
     description: "Certified Syngenta high-yield golden wheat seeds with 98%+ germination rate, ideal for Khargone wheat farming.",
     germination: "98% Germination",
     rating: 5.0,
-    imageSrc: "photo://syngenta golden wheat seeds bag harvest",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673100-3mlv3ccf.png",
     isPopular: true
   },
   {
@@ -46,7 +46,7 @@ const PRODUCTS: Product[] = [
     description: "Premium Dhanras wheat variety with superior grain luster, high tillering capacity, and excellent chapati quality.",
     germination: "98% Germination",
     rating: 4.9,
-    imageSrc: "photo://agrawal biotech dhanras wheat seeds bag golden wheat",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673102-r3vo3uss.png",
     isPopular: true
   },
   {
@@ -117,7 +117,7 @@ const PRODUCTS: Product[] = [
     description: "Bollgard II Bt Cotton with long staple fiber, high pink bollworm resistance, and heavy yield potential.",
     germination: "High Germination",
     rating: 5.0,
-    imageSrc: "photo://rashi bt cotton seeds packet raw cotton boll",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673104-jdt99xhc.png",
     isPopular: true
   },
   {
@@ -132,7 +132,7 @@ const PRODUCTS: Product[] = [
     description: "High fiber strength and superior lint output, trusted choice for Madhya Pradesh cotton growers.",
     germination: "High Germination",
     rating: 4.9,
-    imageSrc: "photo://nuziveedu cotton seeds bag cotton field"
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673106-0qd9lpms.png"
   },
   {
     id: "ankur-bt-cotton",
@@ -146,7 +146,7 @@ const PRODUCTS: Product[] = [
     description: "Heavy flushing Bt cotton hybrid variety engineered for robust growth and maximum boll weight.",
     germination: "High Germination",
     rating: 4.8,
-    imageSrc: "photo://ankur bt cotton seeds packet white cotton"
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673108-b7gvwxkc.png"
   },
   {
     id: "rashi-hybrid-maize",
@@ -333,13 +333,15 @@ export default function ShopPage() {
                   </div>
 
                   {/* Product Image */}
-                  <div className="relative h-64 w-full overflow-hidden bg-muted">
+                  <div className="relative h-64 w-full overflow-hidden bg-card/50 flex items-center justify-center p-2">
                     <img
                       src={product.imageSrc}
                       alt={product.name}
-                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                        product.imageSrc.includes("uploaded-") ? "object-contain p-2 drop-shadow-md" : "object-cover object-center"
+                      }`}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
                   </div>
 
                   {/* Content */}

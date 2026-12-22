@@ -3,12 +3,17 @@ export const isVideoSrc = (src?: string | null) => !!src && /\.(?:mp4|webm|mov|m
 const TEMPLATES_BUCKET = "https://storage.googleapis.com/webild/default/templates/";
 
 const PHOTO_FALLBACKS: Record<string, string> = {
-  wheat: "https://img.b2bpic.net/free-photo/barley-grains-out-bowl-marble-surface-with-bread-slices_114579-47865.jpg",
+  syngenta: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673100-3mlv3ccf.png",
+  dhanras: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673102-r3vo3uss.png",
+  wheat: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673100-3mlv3ccf.png",
+  rashi: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673104-jdt99xhc.png",
+  nuziveedu: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673106-0qd9lpms.png",
+  ankur: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673108-b7gvwxkc.png",
+  cotton: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673104-jdt99xhc.png",
   chilli: "https://img.b2bpic.net/free-photo/front-view-red-green-peppers-hot-peppers-wooden-box-red-white-checkered-tablecloth-notebook-red-pencil-woman-hand-nude-background_140725-139480.jpg",
   mirchi: "https://img.b2bpic.net/free-photo/close-up-red-peppers_1122-1396.jpg",
   soybean: "https://img.b2bpic.net/free-photo/soybean-seeds-wooden-floor-hemp-sacks-food-nutrition-concept_1150-26311.jpg",
   soy: "https://img.b2bpic.net/free-photo/soy-sauce-soy-bean-wooden-table_1150-13494.jpg",
-  cotton: "https://img.b2bpic.net/free-photo/beautiful-natural-landscape_23-2151839199.jpg?_wi=1",
   maize: "https://img.b2bpic.net/free-photo/top-view-yellow-corns-raw-with-green-leaves-white-desk-food-meal-color-corn_140725-25203.jpg",
   corn: "https://img.b2bpic.net/free-photo/green-cornfield-clear-blue-sky_181624-5861.jpg",
   watermelon: "https://img.b2bpic.net/free-photo/slices-juicy-tasty-watermelon-white-plate_2829-19991.jpg",
