@@ -68,31 +68,31 @@ export default function HomePage() {
             {
               title: "Syngenta Wheat Seeds (20 kg)",
               readout: "₹1500 (25% OFF)",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673100-3mlv3ccf.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673100-3mlv3ccf.png?_wi=1",
               imageAlt: "Syngenta Wheat Seeds 20kg package"
             },
             {
               title: "Agrawal Biotech Dhanras Wheat (40 kg)",
               readout: "₹2000 (20% OFF)",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673102-r3vo3uss.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673102-r3vo3uss.png?_wi=1",
               imageAlt: "Agrawal Biotech Dhanras Wheat Seeds 40kg package"
             },
             {
               title: "Rashi Bt Cotton Seeds",
               readout: "₹930 (38% OFF)",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673104-jdt99xhc.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673104-jdt99xhc.png?_wi=1",
               imageAlt: "Rashi Bt Cotton Seeds High Yield package"
             },
             {
               title: "Nuziveedu Bt Cotton Seeds",
               readout: "₹930 (38% OFF)",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673106-0qd9lpms.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673106-0qd9lpms.png?_wi=1",
               imageAlt: "Nuziveedu Cotton Seeds package"
             },
             {
               title: "Ankur Bt Cotton Seeds",
               readout: "₹930 (38% OFF)",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673108-b7gvwxkc.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NK2F1w1VKTL8JiLfsq8Qeq3mJe/uploaded-1797915673108-b7gvwxkc.png?_wi=1",
               imageAlt: "Ankur Cotton Seeds package"
             },
             {
